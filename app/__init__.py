@@ -8,6 +8,7 @@ testes e produção) e facilita a escrita de testes automatizados.
 
 import os
 
+from dotenv import load_dotenv
 from flask import Flask
 
 from app.extensions import db
@@ -20,6 +21,11 @@ def create_app(config_class=DevelopmentConfig):
     :param config_class: classe de configuração definida em ``config.py``.
     :return: instância configurada de ``Flask``.
     """
+    # Carrega as variáveis do arquivo .env (se existir) antes de qualquer
+    # leitura de configuração. Variáveis já definidas no ambiente têm
+    # prioridade sobre as do arquivo.
+    load_dotenv()
+
     app = Flask(__name__)
     app.config.from_object(config_class)
 
