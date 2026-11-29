@@ -6,8 +6,11 @@ permite instanciar a aplicação com configurações distintas (desenvolvimento,
 testes e produção) e facilita a escrita de testes automatizados.
 """
 
+import os
+
 from flask import Flask
 
+from app.extensions import db
 from config import DevelopmentConfig
 
 
@@ -19,5 +22,10 @@ def create_app(config_class=DevelopmentConfig):
     """
     app = Flask(__name__)
     app.config.from_object(config_class)
+
+    # Garante que a pasta `instance/` (onde fica o SQLite) exista.
+    os.makedirs(app.instance_path, exist_ok=True)
+
+    db.init_app(app)
 
     return app
