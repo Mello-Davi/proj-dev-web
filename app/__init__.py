@@ -11,6 +11,7 @@ import os
 from dotenv import load_dotenv
 from flask import Flask
 
+from app.cli import register_commands
 from app.extensions import db
 from config import DevelopmentConfig
 
@@ -33,5 +34,6 @@ def create_app(config_class=DevelopmentConfig):
     os.makedirs(app.instance_path, exist_ok=True)
 
     db.init_app(app)
+    register_commands(app)
 
     return app
