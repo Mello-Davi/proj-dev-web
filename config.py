@@ -19,6 +19,11 @@ class Config:
     DEBUG = False
     TESTING = False
 
+    # URI do banco de dados. Caminhos relativos do SQLite são resolvidos pelo
+    # Flask-SQLAlchemy dentro da pasta `instance/` da aplicação.
+    SQLALCHEMY_DATABASE_URI = os.getenv("DATABASE_URL", "sqlite:///terramedia.db")
+    SQLALCHEMY_TRACK_MODIFICATIONS = False
+
 
 class DevelopmentConfig(Config):
     """Configurações para o ambiente de desenvolvimento local."""
@@ -30,6 +35,8 @@ class TestingConfig(Config):
     """Configurações para a execução da suíte de testes automatizados."""
 
     TESTING = True
+    # Banco em memória: os testes não tocam no arquivo SQLite local.
+    SQLALCHEMY_DATABASE_URI = "sqlite:///:memory:"
     # Desabilita a proteção CSRF para facilitar o envio de formulários nos testes.
     WTF_CSRF_ENABLED = False
 
