@@ -20,4 +20,8 @@ def test_bancos_em_memoria_sao_independentes():
 
 
 def test_fixture_app_comeca_com_banco_vazio(app, db):
-    assert inspect(db.engine).get_table_names() == []
+    tabelas = inspect(db.engine).get_table_names()
+    assert tabelas == sorted(db.metadata.tables.keys())
+    for tabela in tabelas:
+        contagem = db.session.execute(text(f"SELECT COUNT(*) FROM {tabela}")).scalar()
+        assert contagem == 0

@@ -147,7 +147,12 @@ def test_home_continua_respondendo_se_a_tabela_nao_existir(client, monkeypatch, 
     assert "db-create" in caplog.text
 
 
-def test_obter_modelo_devolve_none_quando_app_models_nao_existe():
+def test_obter_modelo_devolve_none_quando_app_models_nao_existe(monkeypatch):
+    def modulo_ausente(nome):
+        raise ModuleNotFoundError("pacote ainda não existe", name="app.models")
+
+    monkeypatch.setattr(home.importlib, "import_module", modulo_ausente)
+
     assert home._obter_modelo("Personagem") is None
 
 

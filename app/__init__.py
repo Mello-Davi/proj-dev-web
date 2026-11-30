@@ -13,6 +13,7 @@ from dotenv import load_dotenv
 from flask import Flask
 from sqlalchemy.engine import make_url
 
+from app import models  # noqa: F401
 from app.cli import register_commands
 from app.extensions import db
 from app.routes import home_bp
