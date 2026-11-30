@@ -22,6 +22,38 @@
 
 <main class="container my-5">
 
+  <section id="estatisticas" class="mb-5" aria-label="Estatísticas do projeto">
+    <div class="row g-4 text-center">
+      <div class="col-12 col-md-4">
+        <div class="card h-100 shadow-sm">
+          <div class="card-body py-4">
+            <i class="bi bi-people-fill text-primary fs-1"></i>
+            <p class="display-5 fw-bold mb-0" data-estatistica="personagens">{{ estatisticas.personagens }}</p>
+            <p class="text-secondary mb-0">Personagens cadastrados</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-md-4">
+        <div class="card h-100 shadow-sm">
+          <div class="card-body py-4">
+            <i class="bi bi-geo-alt-fill text-success fs-1"></i>
+            <p class="display-5 fw-bold mb-0" data-estatistica="lugares">{{ estatisticas.lugares }}</p>
+            <p class="text-secondary mb-0">Lugares cadastrados</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-md-4">
+        <div class="card h-100 shadow-sm">
+          <div class="card-body py-4">
+            <i class="bi bi-patch-question-fill text-warning fs-1"></i>
+            <p class="display-5 fw-bold mb-0" data-estatistica="tentativas_quiz">{{ estatisticas.tentativas_quiz }}</p>
+            <p class="text-secondary mb-0">Tentativas de quiz</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="conteudo" class="mb-5">
       <div class="text-center mb-5">
         <h2 class="fw-bold">Descubra as Lendas de Arda</h2>
