@@ -16,7 +16,7 @@ from sqlalchemy.engine import make_url
 from app import models  # noqa: F401
 from app.cli import register_commands
 from app.extensions import db
-from app.routes import home_bp
+from app.routes import home_bp, quiz_bp
 from app.templating import register_template_helpers
 from config import DevelopmentConfig
 
@@ -63,6 +63,7 @@ def create_app(config_class=DevelopmentConfig):
     register_commands(app)
     register_template_helpers(app)
     app.register_blueprint(home_bp)
+    app.register_blueprint(quiz_bp)
 
     # A senha (se houver) é ocultada para não vazar credenciais nos logs.
     database = make_url(app.config["SQLALCHEMY_DATABASE_URI"]).render_as_string(
