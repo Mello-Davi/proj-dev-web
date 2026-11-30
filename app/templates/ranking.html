@@ -1,0 +1,108 @@
+{% extends 'base.html' %}
+
+{% block title %}Ranking dos Povos Livres | Terra-média{% endblock %}
+
+{% block content %}
+<header class="hero-lotr text-white text-center py-5 shadow-sm">
+  <div class="container py-3">
+    <span class="badge hero-badge px-3 py-2 rounded-pill mb-2">
+      <i class="bi bi-trophy-fill me-1"></i> Salão dos Campeões
+    </span>
+    <h1 class="display-5 fw-bold mb-2">Ranking dos Povos Livres</h1>
+    <p class="lead col-lg-7 mx-auto text-light opacity-90 mb-0">
+      Confira os sábios e aventureiros com as maiores pontuações no Quiz da Terra-média!
+    </p>
+  </div>
+</header>
+
+<main class="container my-5">
+  <div class="row justify-content-center">
+    <div class="col-12 col-lg-10">
+      <div class="card border-0 shadow-sm rounded-4 p-4 p-md-5 bg-white">
+        <div class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3 mb-4 border-bottom pb-3">
+          <div>
+            <h2 class="h3 fw-bold mb-1">
+              <i class="bi bi-award text-warning me-2"></i>Placar de Líderes
+            </h2>
+            <p class="text-muted small mb-0">
+              Ordenado por maior pontuação e menor tempo de registro (top 50 tentativas).
+            </p>
+          </div>
+          <a href="{{ url_for('quiz.quiz') }}" class="btn btn-lotr-green">
+            <i class="bi bi-patch-question me-1"></i>Participar do Quiz
+          </a>
+        </div>
+
+        {% if resultados %}
+        <div class="table-responsive">
+          <table class="table table-hover align-middle table-lotr mb-0">
+            <thead>
+              <tr>
+                <th scope="col" class="ps-3">Posição</th>
+                <th scope="col">Apelido</th>
+                <th scope="col" class="text-center">Pontuação</th>
+                <th scope="col">Título Honorário</th>
+                <th scope="col" class="text-end pe-3">Data</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for item in resultados %}
+              <tr class="{% if loop.index == 1 %}table-warning bg-opacity-25 fw-semibold{% elif loop.index in (2, 3) %}table-light fw-semibold{% endif %}">
+                <td class="ps-3">
+                  {% if loop.index == 1 %}
+                  <span class="badge bg-warning text-dark px-2 py-1 fs-6" title="1º Lugar">
+                    <i class="bi bi-trophy-fill me-1"></i>1º
+                  </span>
+                  {% elif loop.index == 2 %}
+                  <span class="badge bg-secondary text-white px-2 py-1 fs-6" title="2º Lugar">
+                    <i class="bi bi-award-fill me-1"></i>2º
+                  </span>
+                  {% elif loop.index == 3 %}
+                  <span class="badge text-white px-2 py-1 fs-6" style="background-color: #cd7f32;" title="3º Lugar">
+                    <i class="bi bi-award-fill me-1"></i>3º
+                  </span>
+                  {% else %}
+                  <span class="text-muted fw-semibold">{{ loop.index }}º</span>
+                  {% endif %}
+                </td>
+                <td>
+                  <a href="{{ url_for('quiz.resultado', id=item.id) }}" class="text-decoration-none text-dark fw-semibold">
+                    {{ item.apelido }}
+                  </a>
+                </td>
+                <td class="text-center">
+                  <span class="fw-bold">{{ item.pontuacao }}/{{ item.total_perguntas }}</span>
+                  <small class="text-muted d-block">({{ "%.0f"|format(item.percentual) }}%)</small>
+                </td>
+                <td>
+                  <span class="badge {{ item.classe_badge() }} px-2 py-1">
+                    {{ item.icone_badge() }} {{ item.titulo_honorario }}
+                  </span>
+                </td>
+                <td class="text-end text-muted small pe-3">
+                  {{ item.data_envio.strftime('%d/%m/%Y %H:%M') }}
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        {% else %}
+        <div class="text-center py-5">
+          <i class="bi bi-trophy text-warning display-3 mb-3 d-block"></i>
+          <h3 class="h5 fw-bold mb-2">Nenhum quiz foi realizado ainda!</h3>
+          <p class="text-secondary mb-4">
+            O Salão dos Campeões aguarda o primeiro aventureiro a testar seus conhecimentos sobre Arda.
+          </p>
+          <a href="{{ url_for('quiz.quiz') }}" class="btn btn-lotr-gold btn-lg px-4">
+            <i class="bi bi-play-fill me-1"></i>Ser o Primeiro no Ranking
+          </a>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</main>
+{% endblock %}
+
+{% block footer_descricao %}Placar de líderes com as melhores pontuações registradas no Quiz da Terra-média.{% endblock %}
