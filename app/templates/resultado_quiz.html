@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+
+{% block title %}Resultado do Quiz | Terra-média{% endblock %}
+
+{% block content %}
+<header class="hero-lotr text-white text-center py-5 shadow-sm">
+  <div class="container py-3">
+    <span class="badge hero-badge px-3 py-2 rounded-pill mb-2">
+      <i class="bi bi-award-fill me-1"></i> Desempenho Registrado
+    </span>
+    <h1 class="display-5 fw-bold mb-2">Resultado da sua Jornada</h1>
+    <p class="lead col-lg-7 mx-auto text-light opacity-90 mb-0">
+      Confira sua pontuação, sua patente honorária entre os Povos Livres e o gabarito comentado de Arda.
+    </p>
+  </div>
+</header>
+
+<main class="container my-5">
+  <div class="row justify-content-center">
+    <div class="col-12 col-lg-9">
+      <div class="card border-0 shadow-sm rounded-4 p-4 p-md-5 bg-white text-center mb-5">
+        <p class="text-muted text-uppercase small fw-semibold mb-1">Aventureiro(a)</p>
+        <h2 class="h3 fw-bold mb-3">{{ resultado.apelido }}</h2>
+
+        <div class="my-3">
+          <span class="display-3 fw-bold text-success">{{ resultado.pontuacao }}</span>
+          <span class="fs-3 text-muted">/ {{ resultado.total_perguntas }}</span>
+          <p class="fs-5 fw-semibold text-secondary mb-0">
+            Aproveitamento de {{ "%.0f"|format(resultado.percentual) }}%
+          </p>
+        </div>
+
+        <div class="my-3">
+          <span class="badge {{ resultado.classe_badge() }} px-4 py-3 fs-6 rounded-pill shadow-sm">
+            {{ resultado.icone_badge() }} Título Honorário: {{ resultado.titulo_honorario }}
+          </span>
+        </div>
+
+        <p class="small text-muted mt-2 mb-4">
+          Realizado em {{ resultado.data_envio.strftime('%d/%m/%Y às %H:%M') }} (UTC)
+        </p>
+
+        <div class="d-flex flex-column flex-sm-row justify-content-center gap-3">
+          <a href="{{ url_for('quiz.quiz') }}" class="btn btn-lotr-green btn-lg px-4">
+            <i class="bi bi-arrow-counterclockwise me-2"></i>Tentar Novamente
+          </a>
+          <a href="{{ url_ou_padrao('quiz.ranking', '/ranking') }}" class="btn btn-lotr-gold btn-lg px-4">
+            <i class="bi bi-trophy-fill me-2"></i>Ver Ranking Geral
+          </a>
+        </div>
+      </div>
+
+      <section aria-label="Explicações oficiais das questões">
+        <div class="d-flex align-items-center mb-4">
+          <i class="bi bi-journal-bookmark-fill text-warning fs-3 me-2"></i>
+          <h3 class="h4 fw-bold mb-0">Gabarito e Explicações Históricas</h3>
+        </div>
+
+        <div class="vstack gap-3">
+          {% for item in explicacoes %}
+          <div class="card border-0 shadow-sm rounded-4 p-4 bg-white">
+            <h4 class="h6 fw-bold mb-2">{{ item.numero }}. {{ item.pergunta }}</h4>
+            <p class="mb-2">
+              <span class="badge bg-success-subtle text-success-emphasis border border-success-subtle px-2 py-1">
+                <i class="bi bi-check-circle-fill me-1"></i>Resposta correta: {{ item.resposta_correta }}
+              </span>
+            </p>
+            <p class="text-secondary small mb-0">{{ item.explicacao }}</p>
+          </div>
+          {% endfor %}
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+{% endblock %}
+
+{% block footer_descricao %}Resultado detalhado e explicações históricas do Quiz da Terra-média.{% endblock %}

@@ -16,6 +16,39 @@ GABARITO = {
     "q5": "gollum",
 }
 
+EXPLICACOES_QUIZ = [
+    {
+        "numero": 1,
+        "pergunta": "Qual hobbit foi escolhido no Conselho de Elrond como o Portador do Um Anel?",
+        "resposta_correta": "Frodo Bolseiro",
+        "explicacao": "Frodo Bolseiro foi o Portador do Anel incumbido da missão de destruí-lo no Monte da Perdição.",
+    },
+    {
+        "numero": 2,
+        "pergunta": "Em qual refúgio élfico foi realizado o Conselho que definiu o destino do Anel?",
+        "resposta_correta": "Valfenda",
+        "explicacao": "Valfenda (Imladris), governada pelo Mestre Elrond, foi o local sagrado onde a Sociedade foi formada.",
+    },
+    {
+        "numero": 3,
+        "pergunta": "Qual é o nome de Gandalf no idioma élfico (Sindarin)?",
+        "resposta_correta": "Mithrandir",
+        "explicacao": 'Mithrandir é o nome de Gandalf na língua dos elfos (Sindarin), significando "O Peregrino Cinzento".',
+    },
+    {
+        "numero": 4,
+        "pergunta": "Quantos membros compunham a Sociedade do Anel original?",
+        "resposta_correta": "9 membros",
+        "explicacao": "A Sociedade era formada por exatamente 9 companheiros, para rivalizar com os 9 Nazgûl.",
+    },
+    {
+        "numero": 5,
+        "pergunta": "Qual era o nome de nascença da criatura Gollum antes de ser corrompida pelo Um Anel?",
+        "resposta_correta": "Sméagol",
+        "explicacao": "Sméagol era o nome original da criatura antes de ser corrompida pela obsessão com o Um Anel.",
+    },
+]
+
 
 def calcular_titulo_honorario(pontuacao):
     """Define a patente honorária na Terra-média conforme o número de acertos."""
@@ -61,7 +94,7 @@ def quiz():
             total_perguntas,
             titulo_honorario,
         )
-        return redirect(f"/quiz/resultado/{resultado.id}")
+        return redirect(url_for("quiz.resultado", id=resultado.id))
 
     if request.method == "POST":
         current_app.logger.info(
@@ -70,3 +103,20 @@ def quiz():
         )
 
     return render_template("quiz.html", form=form)
+
+
+@quiz_bp.get("/quiz/resultado/<int:id>")
+def resultado(id):
+    """Exibe o desempenho detalhado de uma tentativa persistida no banco."""
+    registro = db.get_or_404(ResultadoQuiz, id)
+    current_app.logger.info(
+        "Exibindo resultado do quiz (id=%s, pontuacao=%s/%s)",
+        registro.id,
+        registro.pontuacao,
+        registro.total_perguntas,
+    )
+    return render_template(
+        "resultado_quiz.html",
+        resultado=registro,
+        explicacoes=EXPLICACOES_QUIZ,
+    )
