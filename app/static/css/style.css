@@ -1,0 +1,201 @@
+:root {
+  --lotr-gold: #c59b27;
+  --lotr-gold-hover: #b0871d;
+    --lotr-green: #1f4e2b;
+    --lotr-green-dark: #14351d;
+  --lotr-dark: #1a1d20;
+    --lotr-light-bg: #f8f9fa;
+  --lotr-card-border: rgba(197, 155, 39, 0.25);
+}
+
+body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: #2c3035;
+    min-height: 100vh;
+  display: flex;
+    flex-direction: column;
+}
+
+main {
+  flex: 1 0 auto;
+}
+
+.navbar-lotr {
+  background-color: var(--lotr-dark) !important;
+    border-bottom: 2px solid var(--lotr-gold);
+    transition: all 0.3s ease;
+}
+
+.navbar-brand {
+    font-size: 1.4rem;
+  font-weight: 700;
+    letter-spacing: 0.5px;
+  color: #f8f9fa !important;
+}
+
+.navbar-brand span {
+  color: var(--lotr-gold);
+}
+
+.nav-link {
+    font-weight: 500;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.nav-link:hover, .nav-link.active {
+    color: var(--lotr-gold) !important;
+}
+
+.dropdown-menu {
+  border: 1px solid var(--lotr-gold);
+    border-radius: 0.5rem;
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+}
+
+.dropdown-item:hover, .dropdown-item:focus {
+    background-color: #f1ebd8;
+  color: var(--lotr-green-dark);
+    font-weight: 600;
+}
+
+.hero-lotr {
+    background: linear-gradient(135deg, var(--lotr-green-dark) 0%, var(--lotr-green) 50%, #2f6b3b 100%);
+  position: relative;
+    overflow: hidden;
+}
+
+.hero-lotr::after {
+  content: '';
+    position: absolute;
+  bottom: 0;
+    left: 0;
+  right: 0;
+    height: 4px;
+  background: linear-gradient(90deg, transparent, var(--lotr-gold), transparent);
+}
+
+.hero-badge {
+    background-color: rgba(197, 155, 39, 0.2);
+  color: #ffd875;
+    border: 1px solid var(--lotr-gold);
+  font-size: 0.9rem;
+    letter-spacing: 1px;
+}
+
+.card-lotr {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 0.75rem;
+    overflow: hidden;
+}
+
+.card-lotr:hover {
+    transform: translateY(-6px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12) !important;
+    border-color: var(--lotr-card-border);
+}
+
+.card-lotr .card-img-top {
+    height: 220px;
+  object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.card-lotr:hover .card-img-top {
+  transform: scale(1.03);
+}
+
+.btn-lotr-gold {
+    background-color: var(--lotr-gold);
+  color: #1a1d20;
+    font-weight: 600;
+  border: none;
+    transition: all 0.2s ease;
+}
+
+.btn-lotr-gold:hover, .btn-lotr-gold:focus {
+  background-color: var(--lotr-gold-hover);
+    color: #000;
+  transform: translateY(-1px);
+}
+
+.btn-lotr-green {
+    background-color: var(--lotr-green);
+  color: #fff;
+    font-weight: 600;
+  border: none;
+}
+
+.btn-lotr-green:hover {
+  background-color: var(--lotr-green-dark);
+    color: #fff;
+}
+
+.table-lotr thead {
+    background-color: var(--lotr-green-dark);
+  color: #f8f9fa;
+    border-bottom: 2px solid var(--lotr-gold);
+}
+
+.badge-race {
+  font-size: 0.75rem;
+    letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.quiz-option {
+    cursor: pointer;
+  transition: all 0.2s ease;
+    border: 2px solid #dee2e6;
+}
+
+.quiz-option:hover {
+  border-color: var(--lotr-gold);
+    background-color: #fffdf5;
+}
+
+.quiz-option.selected {
+    border-color: var(--lotr-green);
+  background-color: #eaf4ed;
+    font-weight: 600;
+}
+
+.quiz-option.correct {
+  border-color: #198754 !important;
+    background-color: #d1e7dd !important;
+  color: #0f5132;
+}
+
+.quiz-option.incorrect {
+    border-color: #dc3545 !important;
+  background-color: #f8d7da !important;
+    color: #842029;
+}
+
+#btn-back-to-top {
+  position: fixed;
+    bottom: 25px;
+  right: 25px;
+    display: none;
+  z-index: 99;
+    border-radius: 50%;
+  width: 45px;
+    height: 45px;
+  padding: 0;
+    line-height: 45px;
+  text-align: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+footer {
+    border-top: 3px solid var(--lotr-gold);
+}
+
+@media (max-width: 768px) {
+  .hero-lotr h1 {
+    font-size: 2rem;
+  }
+    .card-lotr .card-img-top {
+        height: 180px;
+    }
+}
