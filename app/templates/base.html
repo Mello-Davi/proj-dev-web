@@ -38,7 +38,7 @@
               </a>
           </li>
           <li class="nav-item dropdown">
-              <a class="nav-link dropdown-toggle{% if request.blueprint in ('personagens', 'lugares', 'quiz') %} active{% endif %}" href="#" id="menuExplorar" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              <a class="nav-link dropdown-toggle{% if request.blueprint in ('personagens', 'lugares') or request.endpoint in ('quiz.quiz', 'quiz.resultado') %} active{% endif %}" href="#" id="menuExplorar" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                 <i class="bi bi-map me-1"></i>Explorar Terra-média
               </a>
               <ul class="dropdown-menu dropdown-menu-dark" aria-labelledby="menuExplorar">
@@ -53,11 +53,16 @@
                     </a>
                 </li>
                 <li>
-                    <a class="dropdown-item{% if request.blueprint == 'quiz' %} active{% endif %}" href="{{ url_ou_padrao('quiz.quiz', '/quiz') }}">
+                    <a class="dropdown-item{% if request.endpoint in ('quiz.quiz', 'quiz.resultado') %} active{% endif %}" href="{{ url_ou_padrao('quiz.quiz', '/quiz') }}">
                       <i class="bi bi-patch-question-fill me-2 text-warning"></i>Quiz & Curiosidades
                     </a>
                 </li>
               </ul>
+          </li>
+          <li class="nav-item">
+              <a class="nav-link{% if request.endpoint == 'quiz.ranking' %} active{% endif %}" href="{{ url_ou_padrao('quiz.ranking', '/ranking') }}">
+                <i class="bi bi-trophy me-1"></i>Ranking
+              </a>
           </li>
         </ul>
       </div>
