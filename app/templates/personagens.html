@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Personagens Lendários | Terra-média</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body class="bg-light">
+
+<nav class="navbar navbar-expand-lg navbar-dark navbar-lotr sticky-top">
+  <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="../index.html">
+        <i class="bi bi-compass me-2 text-warning"></i>
+          Terra-média<span>.io</span>
+      </a>
+
+    <button class="navbar-toggler" type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#menuPrincipal"
+            aria-controls="menuPrincipal"
+            aria-expanded="false"
+            aria-label="Alternar navegação">
+        <span class="navbar-toggler-icon"></span>
+    </button>
+
+      <div class="collapse navbar-collapse" id="menuPrincipal">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
+          <li class="nav-item">
+              <a class="nav-link" href="../index.html">
+                <i class="bi bi-house-door me-1"></i>Início
+              </a>
+          </li>
+          <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle active" href="#" id="menuExplorar" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                <i class="bi bi-map me-1"></i>Explorar Terra-média
+              </a>
+              <ul class="dropdown-menu dropdown-menu-dark" aria-labelledby="menuExplorar">
+                <li>
+                    <a class="dropdown-item active" href="personagens.html">
+                      <i class="bi bi-people-fill me-2 text-warning"></i>Personagens Lendários
+                    </a>
+                </li>
+                <li>
+                    <a class="dropdown-item" href="lugares.html">
+                      <i class="bi bi-geo-alt-fill me-2 text-warning"></i>Reinos & Lugares
+                    </a>
+                </li>
+                <li>
+                    <a class="dropdown-item" href="quiz.html">
+                      <i class="bi bi-patch-question-fill me-2 text-warning"></i>Quiz & Curiosidades
+                    </a>
+                </li>
+              </ul>
+          </li>
+        </ul>
+      </div>
+  </div>
+</nav>
+
+<header class="hero-lotr text-white text-center py-5 shadow-sm">
+  <div class="container py-3">
+      <span class="badge hero-badge px-3 py-2 rounded-pill mb-2">
+        <i class="bi bi-people-fill me-1"></i> Galeria de Heróis e Vilões
+      </span>
+      <h1 class="display-5 fw-bold mb-2">Personagens da Terra-média</h1>
+        <p class="lead col-lg-7 mx-auto text-light opacity-90">
+          Conheça os grandes guerreiros, magos sábios, criaturas ancestrais e lendas imortais que moldaram o destino de Arda.
+        </p>
+  </div>
+</header>
+
+<main class="container my-5">
+
+  <section class="card border-0 shadow-sm p-3 mb-5 bg-white rounded-3">
+      <div class="row g-3 align-items-center justify-content-between">
+        <div class="col-12 col-lg-7">
+            <div class="d-flex flex-wrap gap-2" role="group" aria-label="Filtro de personagens">
+              <button type="button" class="btn btn-dark btn-filter-char active" data-filter="todos">Todos</button>
+              <button type="button" class="btn btn-outline-dark btn-filter-char" data-filter="sociedade">Sociedade do Anel</button>
+              <button type="button" class="btn btn-outline-dark btn-filter-char" data-filter="magos">Magos (Istari)</button>
+              <button type="button" class="btn btn-outline-dark btn-filter-char" data-filter="elfos">Elfos</button>
+              <button type="button" class="btn btn-outline-dark btn-filter-char" data-filter="antagonistas">Antagonistas</button>
+            </div>
+        </div>
+
+        <div class="col-12 col-lg-5">
+            <div class="input-group">
+              <span class="input-group-text bg-light border-end-0">
+                  <i class="bi bi-search text-muted"></i>
+              </span>
+              <input type="text" id="search-character" class="form-control border-start-0" placeholder="Buscar personagem por nome ou arma...">
+            </div>
+        </div>
+      </div>
+  </section>
+
+  <div id="no-characters-found" class="alert alert-warning text-center py-4 my-4" style="display: none;">
+      <i class="bi bi-exclamation-triangle-fill fs-3 text-warning mb-2 d-block"></i>
+      <h5>Nenhum personagem encontrado</h5>
+      <p class="mb-0 text-muted">Tente buscar por outro termo ou selecione o filtro "Todos".</p>
+  </div>
+
+  <div class="row g-4" id="characters-grid">
+
+      <div class="col-12 col-md-6 col-lg-4 char-card-item" data-category="sociedade" data-name="aragorn passolargo elessar anduril">
+        <div class="card card-lotr h-100 shadow-sm">
+            <img src="../assets/img/aragorn.jpg"
+                 class="card-img-top" alt="Aragorn">
+            <div class="card-body d-flex flex-column">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="badge bg-primary badge-race">Homem / Dúnedain</span>
+                  <span class="badge bg-warning text-dark"><i class="bi bi-shield-fill me-1"></i>Sociedade</span>
+              </div>
+              <h3 class="card-title h4 mb-1">Aragorn II Elessar</h3>
+              <p class="text-muted small mb-2">Também conhecido como <em>Passolargo</em> (Strider)</p>
+              <p class="card-text text-secondary flex-grow-1">
+                  Herdeiro legítimo de Isildur e dos tronos de Arnor e Gondor. Liderou a Sociedade do Anel com bravura após a queda de Gandalf em Moria.
+              </p>
+              <button type="button" class="btn btn-outline-dark mt-3 w-100" data-bs-toggle="modal" data-bs-target="#modalAragorn">
+                  <i class="bi bi-info-circle me-1"></i>Ver Detalhes & Citação
+              </button>
+            </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-md-6 col-lg-4 char-card-item" data-category="magos sociedade" data-name="gandalf o cinzento branco mithrandir glamdring">
+        <div class="card card-lotr h-100 shadow-sm">
+            <img src="../assets/img/gandalf.jpg"
+                 class="card-img-top" alt="Gandalf">
+            <div class="card-body d-flex flex-column">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="badge bg-secondary badge-race">Maia / Istari</span>
+                  <span class="badge bg-warning text-dark"><i class="bi bi-shield-fill me-1"></i>Sociedade</span>
+              </div>
+              <h3 class="card-title h4 mb-1">Gandalf, o Cinzento</h3>
+              <p class="text-muted small mb-2">Conhecido pelos elfos como <em>Mithrandir</em></p>
+              <p class="card-text text-secondary flex-grow-1">
+                  Enviado dos Valar para despertar a coragem dos Povos Livres. Portador do anel de fogo Narya e empunhador da espada élfica Glamdring.
+              </p>
+              <button type="button" class="btn btn-outline-dark mt-3 w-100" data-bs-toggle="modal" data-bs-target="#modalGandalf">
+                  <i class="bi bi-info-circle me-1"></i>Ver Detalhes & Citação
+              </button>
+            </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-md-6 col-lg-4 char-card-item" data-category="sociedade" data-name="frodo bolseiro hobbit anel ferroada">
+        <div class="card card-lotr h-100 shadow-sm">
+            <img src="../assets/img/frodo.jpg"
+                 class="card-img-top" alt="Frodo">
+            <div class="card-body d-flex flex-column">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="badge bg-success badge-race">Hobbit do Condado</span>
+                  <span class="badge bg-warning text-dark"><i class="bi bi-shield-fill me-1"></i>Sociedade</span>
+              </div>
+              <h3 class="card-title h4 mb-1">Frodo Bolseiro</h3>
+              <p class="text-muted small mb-2">O Portador do Um Anel</p>
+              <p class="card-text text-secondary flex-grow-1">
+                  Um pacífico hobbit do Bolsão que aceitou o fardo quase impossível de marchar até o Monte da Perdição para aniquilar o Um Anel.
+              </p>
+              <button type="button" class="btn btn-outline-dark mt-3 w-100" data-bs-toggle="modal" data-bs-target="#modalFrodo">
+                  <i class="bi bi-info-circle me-1"></i>Ver Detalhes & Citação
+              </button>
+            </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-md-6 col-lg-4 char-card-item" data-category="elfos sociedade" data-name="legolas folhaverde elfo bosque das trevas arco">
+        <div class="card card-lotr h-100 shadow-sm">
+            <img src="../assets/img/legolas.jpg"
+                 class="card-img-top" alt="Legolas">
+            <div class="card-body d-flex flex-column">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="badge bg-info text-dark badge-race">Elfo Sindar</span>
+                  <span class="badge bg-warning text-dark"><i class="bi bi-shield-fill me-1"></i>Sociedade</span>
+              </div>
+              <h3 class="card-title h4 mb-1">Legolas Folhaverde</h3>
+              <p class="text-muted small mb-2">Príncipe do Reino da Floresta</p>
+              <p class="card-text text-secondary flex-grow-1">
+                  Arqueiro formidável de olhos aguçados e passos silenciosos. Desenvolveu uma amizade eterna e lendária com o anão Gimli.
+              </p>
+              <button type="button" class="btn btn-outline-dark mt-3 w-100" data-bs-toggle="modal" data-bs-target="#modalLegolas">
+                  <i class="bi bi-info-circle me-1"></i>Ver Detalhes & Citação
+              </button>
+            </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-md-6 col-lg-4 char-card-item" data-category="elfos" data-name="galadriel senhora lothlorien nenya elfa">
+        <div class="card card-lotr h-100 shadow-sm">
+            <img src="../assets/img/galadriel.jpg"
+                 class="card-img-top" alt="Galadriel">
+            <div class="card-body d-flex flex-column">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="badge bg-info text-dark badge-race">Alta Elfa (Noldor)</span>
+                  <span class="badge bg-light text-dark border">Guardiã Élfica</span>
+              </div>
+              <h3 class="card-title h4 mb-1">Galadriel</h3>
+              <p class="text-muted small mb-2">Senhora da Floresta Dourada de Lothlórien</p>
+              <p class="card-text text-secondary flex-grow-1">
+                  Uma das criaturas mais nobres, sábias e poderosas da Terra-média. Portadora de Nenya, o Anel da Água, e capaz de penetrar a mente de Sauron.
+              </p>
+              <button type="button" class="btn btn-outline-dark mt-3 w-100" data-bs-toggle="modal" data-bs-target="#modalGaladriel">
+                  <i class="bi bi-info-circle me-1"></i>Ver Detalhes & Citação
+              </button>
+            </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-md-6 col-lg-4 char-card-item" data-category="antagonistas" data-name="sauron senhor do escuro mordor olho anel">
+        <div class="card card-lotr h-100 shadow-sm">
+            <img src="../assets/img/sauron.jpg"
+                 class="card-img-top" alt="Sauron">
+            <div class="card-body d-flex flex-column">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="badge bg-dark badge-race">Maia Decaído</span>
+                  <span class="badge bg-danger">Lorde Sombrio</span>
+              </div>
+              <h3 class="card-title h4 mb-1">Sauron</h3>
+              <p class="text-muted small mb-2">O Senhor dos Anéis e Forjador de Barad-dûr</p>
+              <p class="card-text text-secondary flex-grow-1">
+                  O principal antagonista da Terceira Era. Forjou o Um Anel nas chamas da Montanha da Perdição para dominar todos os povos de Arda sob a escuridão.
+              </p>
+              <button type="button" class="btn btn-outline-danger mt-3 w-100" data-bs-toggle="modal" data-bs-target="#modalSauron">
+                  <i class="bi bi-info-circle me-1"></i>Ver Detalhes & Citação
+              </button>
+            </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-md-6 col-lg-4 char-card-item" data-category="sociedade" data-name="samwise gamgi sam gamgee hobbit condado sociedade">
+        <div class="card card-lotr h-100 shadow-sm">
+            <img src="../assets/img/samwise.jpg"
+                 class="card-img-top" alt="Samwise Gamgi">
+            <div class="card-body d-flex flex-column">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="badge bg-success badge-race">Hobbit do Condado</span>
+                  <span class="badge bg-warning text-dark"><i class="bi bi-shield-fill me-1"></i>Sociedade</span>
+              </div>
+              <h3 class="card-title h4 mb-1">Samwise Gamgi</h3>
+              <p class="text-muted small mb-2">O Herói Mais Fiel da Terra-média</p>
+              <p class="card-text text-secondary flex-grow-1">
+                  Jardineiro do Bolsão cuja lealdade inabalável e coragem indomável guiaram Frodo através das terras desoladas de Mordor até a Montanha da Perdição.
+              </p>
+              <button type="button" class="btn btn-outline-dark mt-3 w-100" data-bs-toggle="modal" data-bs-target="#modalSamwise">
+                  <i class="bi bi-info-circle me-1"></i>Ver Detalhes & Citação
+              </button>
+            </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-md-6 col-lg-4 char-card-item" data-category="magos antagonistas" data-name="saruman o branco mago istari isengard orthanc traidor antagonista">
+        <div class="card card-lotr h-100 shadow-sm">
+            <img src="../assets/img/saruman.jpg"
+                 class="card-img-top" alt="Saruman">
+            <div class="card-body d-flex flex-column">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="badge bg-secondary badge-race">Maia / Istari</span>
+                  <span class="badge bg-danger">Mago & Antagonista</span>
+              </div>
+              <h3 class="card-title h4 mb-1">Saruman, o Branco</h3>
+              <p class="text-muted small mb-2">Líder dos Magos e Senhor de Isengard</p>
+              <p class="card-text text-secondary flex-grow-1">
+                  Originalmente o líder do Conselho Branco, foi corrompido pela soberba e pelo poder de Sauron através do Palantír, forjando um exército de Uruk-hai em Orthanc.
+              </p>
+              <button type="button" class="btn btn-outline-danger mt-3 w-100" data-bs-toggle="modal" data-bs-target="#modalSaruman">
+                  <i class="bi bi-info-circle me-1"></i>Ver Detalhes & Citação
+              </button>
+            </div>
+        </div>
+      </div>
+
+  </div>
+</main>
+
+<div class="modal fade" id="modalAragorn" tabindex="-1" aria-labelledby="modalAragornLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header bg-dark text-white">
+            <h5 class="modal-title" id="modalAragornLabel"><i class="bi bi-shield-shaded text-warning me-2"></i>Aragorn II Elessar</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fechar"></button>
+        </div>
+        <div class="modal-body">
+            <p><strong>Linhagem:</strong> Casa de Telcontar, descendente de Elendil e Isildur.</p>
+            <p><strong>Arma:</strong> Andúril, a Chama do Ocidente (forjada a partir dos fragmentos de Narsil).</p>
+            <p><strong>Título:</strong> 35º Rei de Gondor e 1º Grão-Rei do Reino Reunificado.</p>
+            <div class="p-3 bg-light rounded border-start border-4 border-warning fst-italic my-3">
+              "Pela honra de tudo aquilo que vocês prezam nesta boa terra, eu lhes digo para resistir, Homens do Ocidente!"
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
+        </div>
+      </div>
+  </div>
+</div>
+
+<div class="modal fade" id="modalGandalf" tabindex="-1" aria-labelledby="modalGandalfLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header bg-dark text-white">
+            <h5 class="modal-title" id="modalGandalfLabel"><i class="bi bi-stars text-warning me-2"></i>Gandalf, o Cinzento</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fechar"></button>
+        </div>
+        <div class="modal-body">
+            <p><strong>Ordem:</strong> Istari (Magos enviados por Valinor).</p>
+            <p><strong>Anel dos Elfos:</strong> Narya, o Anel do Fogo, entregue por Círdan.</p>
+            <p><strong>Montaria:</strong> Scadufax (Shadowfax), o senhor dos cavalos.</p>
+            <div class="p-3 bg-light rounded border-start border-4 border-warning fst-italic my-3">
+              "Tudo o que temos de decidir é o que fazer com o tempo que nos é dado."
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
+        </div>
+      </div>
+  </div>
+</div>
+
+<div class="modal fade" id="modalFrodo" tabindex="-1" aria-labelledby="modalFrodoLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header bg-dark text-white">
+            <h5 class="modal-title" id="modalFrodoLabel"><i class="bi bi-gem text-warning me-2"></i>Frodo Bolseiro</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fechar"></button>
+        </div>
+        <div class="modal-body">
+            <p><strong>Origem:</strong> Bolsão, Hobbiton, O Condado.</p>
+            <p><strong>Equipamentos Élficos:</strong> Lâmina Ferroada (Sting) e cota de malha de Mithril de Bilbo.</p>
+            <p><strong>Companheiro Fiel:</strong> Samwise Gamgee.</p>
+            <div class="p-3 bg-light rounded border-start border-4 border-warning fst-italic my-3">
+              "Eu levarei o Anel, embora não conheça o caminho."
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
+        </div>
+      </div>
+  </div>
+</div>
+
+<div class="modal fade" id="modalLegolas" tabindex="-1" aria-labelledby="modalLegolasLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header bg-dark text-white">
+            <h5 class="modal-title" id="modalLegolasLabel"><i class="bi bi-bullseye text-warning me-2"></i>Legolas Folhaverde</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fechar"></button>
+        </div>
+        <div class="modal-body">
+            <p><strong>Origem:</strong> Floresta das Trevas (Mirkwood), filho do Rei Thranduil.</p>
+            <p><strong>Habilidades:</strong> Pontaria infalível, capacidade de andar sobre a neve sem afundar.</p>
+            <p><strong>Laço de Honra:</strong> Amizade histórica que quebrou séculos de rancor entre Elfos e Anões.</p>
+            <div class="p-3 bg-light rounded border-start border-4 border-warning fst-italic my-3">
+              "Um sol vermelho nasce. Sangue foi derramado esta noite."
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
+        </div>
+      </div>
+  </div>
+</div>
+
+<div class="modal fade" id="modalGaladriel" tabindex="-1" aria-labelledby="modalGaladrielLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header bg-dark text-white">
+            <h5 class="modal-title" id="modalGaladrielLabel"><i class="bi bi-brightness-high-fill text-warning me-2"></i>Senhora Galadriel</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fechar"></button>
+        </div>
+        <div class="modal-body">
+            <p><strong>Reino:</strong> Caras Galadhon, Floresta de Lothlórien.</p>
+            <p><strong>Poderes:</strong> Telepatia, vidência através do Espelho d'Água e proteção imaculada contra o mal.</p>
+            <div class="p-3 bg-light rounded border-start border-4 border-warning fst-italic my-3">
+              "Mesmo a menor das criaturas pode mudar o curso do futuro."
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
+        </div>
+      </div>
+  </div>
+</div>
+
+<div class="modal fade" id="modalSauron" tabindex="-1" aria-labelledby="modalSauronLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header bg-danger text-white">
+            <h5 class="modal-title" id="modalSauronLabel"><i class="bi bi-eye-fill text-warning me-2"></i>Sauron, o Inimigo</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fechar"></button>
+        </div>
+        <div class="modal-body">
+            <p><strong>Fortaleza:</strong> Barad-dûr, a Torre Sombria de Mordor.</p>
+            <p><strong>Mestre Original:</strong> Morgoth (Melkor), o primeiro Senhor do Escuro.</p>
+            <p><strong>O Um Anel:</strong> Concentrou nele a maior parte de seu próprio poder e vontade tirânica.</p>
+            <div class="p-3 bg-light rounded border-start border-4 border-danger fst-italic my-3">
+              "Um Anel para a todos governar, Um Anel para encontrá-los, Um Anel para a todos trazer e na escuridão aprisioná-los."
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
+        </div>
+      </div>
+  </div>
+</div>
+
+<div class="modal fade" id="modalSamwise" tabindex="-1" aria-labelledby="modalSamwiseLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header bg-dark text-white">
+            <h5 class="modal-title" id="modalSamwiseLabel"><i class="bi bi-shield-fill text-warning me-2"></i>Samwise Gamgi</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fechar"></button>
+        </div>
+        <div class="modal-body">
+            <p><strong>Origem:</strong> Condado (Colina de Bolsão).</p>
+            <p><strong>Função:</strong> Guardião fiel de Frodo Bolseiro e membro da Sociedade do Anel.</p>
+            <p><strong>Feito Heroico:</strong> Enfrentou a aranha Laracna e carregou Frodo encosta acima na Montanha da Perdição.</p>
+            <div class="p-3 bg-light rounded border-start border-4 border-warning fst-italic my-3">
+              "Há algo de bom neste mundo, Sr. Frodo, e vale a pena lutar por isso."
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
+        </div>
+      </div>
+  </div>
+</div>
+
+<div class="modal fade" id="modalSaruman" tabindex="-1" aria-labelledby="modalSarumanLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header bg-danger text-white">
+            <h5 class="modal-title" id="modalSarumanLabel"><i class="bi bi-lightning-charge-fill text-warning me-2"></i>Saruman, o Branco</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fechar"></button>
+        </div>
+        <div class="modal-body">
+            <p><strong>Fortaleza:</strong> Orthanc, no círculo de Isengard.</p>
+            <p><strong>Ordem:</strong> Líder da Ordem dos Istari (Magos) e outrora presidente do Conselho Branco.</p>
+            <p><strong>Queda:</strong> Cedeu à ambição do poder e à influência de Mordor através do Palantír de Orthanc.</p>
+            <div class="p-3 bg-light rounded border-start border-4 border-danger fst-italic my-3">
+              "Contra o poder de Mordor não pode haver vitória. Temos que nos unir a ele, Gandalf."
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
+        </div>
+      </div>
+  </div>
+</div>
+
+<button type="button" class="btn btn-lotr-gold" id="btn-back-to-top" title="Voltar ao topo">
+  <i class="bi bi-arrow-up"></i>
+</button>
+
+<footer class="bg-dark text-white pt-5 pb-4 mt-auto">
+  <div class="container">
+      <div class="row">
+        <div class="col-12">
+            <h5 class="text-warning fw-bold mb-3">
+              <i class="bi bi-compass me-2"></i>Jornada pela Terra-média
+            </h5>
+            <p class="text-light opacity-75 small">
+              Galeria temática contendo heróis, magos e vilões que marcaram a Terceira Era da Terra-média.
+            </p>
+        </div>
+      </div>
+
+    <hr class="border-secondary my-4">
+
+      <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center small text-light opacity-75">
+        <p class="mb-2 mb-sm-0">&copy; 2026 - Minha Jornada pela Terra-média. Todos os direitos reservados.</p>
+        <div>
+            <a href="contato.html" class="text-light text-decoration-none me-3">Fale Conosco</a>
+            <a href="https://lotr.fandom.com" target="_blank" rel="noopener noreferrer" class="text-warning text-decoration-none">Lore Fandom</a>
+        </div>
+      </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../js/main.js"></script>
+
+</body>
+</html>
