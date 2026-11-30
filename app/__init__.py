@@ -6,14 +6,35 @@ permite instanciar a aplicação com configurações distintas (desenvolvimento,
 testes e produção) e facilita a escrita de testes automatizados.
 """
 
+import logging
 import os
 
 from dotenv import load_dotenv
 from flask import Flask
+from sqlalchemy.engine import make_url
 
 from app.cli import register_commands
 from app.extensions import db
 from config import DevelopmentConfig
+
+LOG_FORMAT = "%(asctime)s [%(levelname)s] %(name)s: %(message)s"
+LOG_DATE_FORMAT = "%Y-%m-%d %H:%M:%S"
+
+
+def configure_logging(app):
+    """Configura o logging centralizado em ``app.logger``.
+
+    Os logs são enviados ao console com data, hora, nível e mensagem. O nível
+    mínimo vem de ``LOG_LEVEL`` na configuração (DEBUG em desenvolvimento).
+    """
+    handler = logging.StreamHandler()
+    handler.setFormatter(logging.Formatter(LOG_FORMAT, datefmt=LOG_DATE_FORMAT))
+
+    # O logger é compartilhado entre as instâncias da aplicação (mesmo nome),
+    # então os handlers anteriores são substituídos para evitar logs duplicados.
+    app.logger.handlers.clear()
+    app.logger.addHandler(handler)
+    app.logger.setLevel(app.config["LOG_LEVEL"])
 
 
 def create_app(config_class=DevelopmentConfig):
@@ -30,10 +51,24 @@ def create_app(config_class=DevelopmentConfig):
     app = Flask(__name__)
     app.config.from_object(config_class)
 
+    configure_logging(app)
+
     # Garante que a pasta `instance/` (onde fica o SQLite) exista.
     os.makedirs(app.instance_path, exist_ok=True)
 
     db.init_app(app)
     register_commands(app)
+
+    # A senha (se houver) é ocultada para não vazar credenciais nos logs.
+    database = make_url(app.config["SQLALCHEMY_DATABASE_URI"]).render_as_string(
+        hide_password=True
+    )
+    app.logger.info(
+        "Aplicação inicializada (configuração=%s, debug=%s)",
+        config_class.__name__,
+        app.debug,
+    )
+    app.logger.debug("Banco de dados: %s", database)
+    app.logger.debug("Pasta de instância: %s", app.instance_path)
 
     return app

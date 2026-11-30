@@ -24,17 +24,22 @@ class Config:
     SQLALCHEMY_DATABASE_URI = os.getenv("DATABASE_URL", "sqlite:///terramedia.db")
     SQLALCHEMY_TRACK_MODIFICATIONS = False
 
+    # Nível mínimo dos logs da aplicação (DEBUG, INFO, WARNING, ERROR...).
+    LOG_LEVEL = "INFO"
+
 
 class DevelopmentConfig(Config):
     """Configurações para o ambiente de desenvolvimento local."""
 
     DEBUG = True
+    LOG_LEVEL = "DEBUG"
 
 
 class TestingConfig(Config):
     """Configurações para a execução da suíte de testes automatizados."""
 
     TESTING = True
+    LOG_LEVEL = "DEBUG"
     # Banco em memória: os testes não tocam no arquivo SQLite local.
     SQLALCHEMY_DATABASE_URI = "sqlite:///:memory:"
     # Desabilita a proteção CSRF para facilitar o envio de formulários nos testes.
@@ -45,3 +50,4 @@ class ProductionConfig(Config):
     """Configurações para o ambiente de produção."""
 
     DEBUG = False
+    LOG_LEVEL = "INFO"
