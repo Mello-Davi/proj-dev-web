@@ -9,6 +9,8 @@ TEMPLATES = RAIZ_APP / "templates"
 STATIC = RAIZ_APP / "static"
 
 PAGINAS = ["index", "personagens", "lugares", "quiz", "contato"]
+# Páginas que ainda são HTML completo (não estendem `base.html`).
+PAGINAS_HTML_COMPLETO = ["base", "personagens", "lugares", "quiz", "contato"]
 IMAGENS = [
     "aragorn", "condado", "frodo", "galadriel", "gandalf", "legolas",
     "minas_tirith", "samwise", "saruman", "sauron", "valfenda",
@@ -16,13 +18,22 @@ IMAGENS = [
 
 
 @pytest.mark.parametrize("pagina", PAGINAS)
-def test_template_existe_e_e_html(pagina):
-    arquivo = TEMPLATES / f"{pagina}.html"
+def test_template_existe(pagina):
+    assert (TEMPLATES / f"{pagina}.html").is_file()
 
-    assert arquivo.is_file()
-    conteudo = arquivo.read_text(encoding="utf-8")
+
+@pytest.mark.parametrize("pagina", PAGINAS_HTML_COMPLETO)
+def test_template_e_html_completo(pagina):
+    conteudo = (TEMPLATES / f"{pagina}.html").read_text(encoding="utf-8")
+
     assert conteudo.lstrip().lower().startswith("<!doctype html>")
     assert "</html>" in conteudo
+
+
+def test_index_estende_o_template_base():
+    conteudo = (TEMPLATES / "index.html").read_text(encoding="utf-8")
+
+    assert conteudo.lstrip().startswith("{% extends 'base.html' %}")
 
 
 @pytest.mark.parametrize("caminho", ["css/style.css", "js/main.js"])
