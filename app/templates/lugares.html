@@ -110,7 +110,7 @@
                     <li><strong>Marco Histórico:</strong> {{ lugar.marco_historico }}</li>
                     {% endif %}
                 </ul>
-                <a href="{{ url_ou_padrao('lugares.detalhes', '/lugares/' ~ lugar.slug, slug=lugar.slug) }}"
+                <a href="{{ url_for('lugares.detalhes', slug=lugar.slug) }}"
                    class="btn btn-outline-success btn-sm mt-auto w-100">
                   <i class="bi bi-compass me-1"></i>Ver Detalhes
                 </a>

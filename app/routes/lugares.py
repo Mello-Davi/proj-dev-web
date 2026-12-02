@@ -1,6 +1,7 @@
 """Blueprint com as rotas de reinos e lugares da Terra-média."""
 
 from flask import Blueprint, current_app, render_template
+from werkzeug.exceptions import NotFound
 
 from app.models import Lugar
 
@@ -24,3 +25,21 @@ def listar():
         destaques=destaques,
         todos_lugares=todos_lugares,
     )
+
+
+@lugares_bp.get("/lugares/<slug>")
+def detalhes(slug):
+    """Exibe os detalhes completos de um reino a partir do seu slug."""
+    try:
+        lugar = Lugar.query.filter_by(slug=slug).first_or_404()
+    except NotFound:
+        current_app.logger.warning("Lugar não encontrado para o slug: %s", slug)
+        raise
+
+    current_app.logger.info(
+        "Detalhes do lugar '%s' acessados (slug=%s)",
+        lugar.nome,
+        slug,
+    )
+
+    return render_template("lugar_detalhes.html", lugar=lugar)
