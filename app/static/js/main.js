@@ -1,10 +1,9 @@
 document.addEventListener('DOMContentLoaded', () => {
     initBackToTop();
-  initFavoritesFilter();
+    initFavoritesFilter();
     initCharacterFilter();
-  initQuiz();
-    initContactForm();
-  initCurrentPageNav();
+    initQuiz();
+    initCurrentPageNav();
 });
 
 function initCurrentPageNav() {
@@ -218,44 +217,3 @@ function initQuiz() {
     }
 }
 
-function initContactForm() {
-    const form = document.getElementById('form-contato');
-  if (!form) return;
-
-  form.addEventListener('submit', (e) => {
-      e.preventDefault();
-    e.stopPropagation();
-
-    if (!form.checkValidity()) {
-        form.classList.add('was-validated');
-      return;
-    }
-
-    form.classList.add('was-validated');
-
-    const alertSuccess = document.getElementById('alert-envio-sucesso');
-      if (alertSuccess) {
-        const nomeUsuario = document.getElementById('nome')?.value || 'Aventureiro';
-        alertSuccess.innerHTML = `
-            <h5 class="alert-heading"><i class="bi bi-check-circle-fill me-2"></i>Mensagem enviada com sucesso!</h5>
-            <p class="mb-0">Obrigado por nos contatar, <strong>${escapeHtml(nomeUsuario)}</strong>. Responderemos em breve!</p>
-        `;
-        alertSuccess.style.display = 'block';
-          alertSuccess.scrollIntoView({ behavior: 'smooth' });
-      }
-
-    form.reset();
-      form.classList.remove('was-validated');
-  });
-}
-
-function escapeHtml(text) {
-  const map = {
-      '&': '&amp;',
-      '<': '&lt;',
-      '>': '&gt;',
-      '"': '&quot;',
-      "'": '&#039;'
-  };
-  return text.replace(/[&<>"']/g, m => map[m]);
-}
