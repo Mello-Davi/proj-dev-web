@@ -1,68 +1,8 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
+{% extends 'base.html' %}
 
-<head>
-  <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Reinos & Lugares | Terra-média</title>
+{% block title %}Reinos & Lugares | Terra-média{% endblock %}
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-    <link rel="stylesheet" href="../css/style.css">
-</head>
-
-<body class="bg-light">
-
-<nav class="navbar navbar-expand-lg navbar-dark navbar-lotr sticky-top">
-  <div class="container">
-      <a class="navbar-brand d-flex align-items-center" href="../index.html">
-        <i class="bi bi-compass me-2 text-warning"></i>
-          Terra-média<span>.io</span>
-      </a>
-
-    <button class="navbar-toggler" type="button"
-            data-bs-toggle="collapse"
-            data-bs-target="#menuPrincipal"
-            aria-controls="menuPrincipal"
-            aria-expanded="false"
-            aria-label="Alternar navegação">
-        <span class="navbar-toggler-icon"></span>
-    </button>
-
-      <div class="collapse navbar-collapse" id="menuPrincipal">
-        <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
-          <li class="nav-item">
-              <a class="nav-link" href="../index.html">
-                <i class="bi bi-house-door me-1"></i>Início
-              </a>
-          </li>
-          <li class="nav-item dropdown">
-              <a class="nav-link dropdown-toggle active" href="#" id="menuExplorar" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                <i class="bi bi-map me-1"></i>Explorar Terra-média
-              </a>
-              <ul class="dropdown-menu dropdown-menu-dark" aria-labelledby="menuExplorar">
-                <li>
-                    <a class="dropdown-item" href="personagens.html">
-                      <i class="bi bi-people-fill me-2 text-warning"></i>Personagens Lendários
-                    </a>
-                </li>
-                <li>
-                    <a class="dropdown-item active" href="lugares.html">
-                      <i class="bi bi-geo-alt-fill me-2 text-warning"></i>Reinos & Lugares
-                    </a>
-                </li>
-                <li>
-                    <a class="dropdown-item" href="quiz.html">
-                      <i class="bi bi-patch-question-fill me-2 text-warning"></i>Quiz & Curiosidades
-                    </a>
-                </li>
-              </ul>
-          </li>
-        </ul>
-      </div>
-  </div>
-</nav>
-
+{% block content %}
 <header class="hero-lotr text-white text-center py-5 shadow-sm">
   <div class="container py-3">
       <span class="badge hero-badge px-3 py-2 rounded-pill mb-2">
@@ -83,40 +23,33 @@
           <p class="text-muted">Deslize pelas regiões mais fascinantes da Terra-média</p>
       </div>
 
+    {% if destaques %}
     <div id="carouselLugares" class="carousel slide shadow rounded-4 overflow-hidden" data-bs-ride="carousel">
         <div class="carousel-indicators">
-          <button type="button" data-bs-target="#carouselLugares" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
-          <button type="button" data-bs-target="#carouselLugares" data-bs-slide-to="1" aria-label="Slide 2"></button>
-          <button type="button" data-bs-target="#carouselLugares" data-bs-slide-to="2" aria-label="Slide 3"></button>
+          {% for lugar in destaques %}
+          <button type="button"
+                  data-bs-target="#carouselLugares"
+                  data-bs-slide-to="{{ loop.index0 }}"
+                  {% if loop.first %}class="active" aria-current="true"{% endif %}
+                  aria-label="Slide {{ loop.index }}"></button>
+          {% endfor %}
         </div>
 
         <div class="carousel-inner">
-          <div class="carousel-item active" data-bs-interval="4000">
-              <img src="../assets/img/valfenda.jpg"
-                   class="d-block w-100" alt="Valfenda e vales serenos" style="height: 450px; object-fit: cover;">
+          {% for lugar in destaques %}
+          <div class="carousel-item{% if loop.first %} active{% endif %}" data-bs-interval="4000">
+              {% if lugar.imagem %}
+              <img src="{{ url_for('static', filename=lugar.imagem) }}"
+                   class="d-block w-100" alt="{{ lugar.nome }}" style="height: 450px; object-fit: cover;">
+              {% endif %}
               <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-75 p-3 rounded-3">
-                <h3 class="fw-bold text-warning">Valfenda (Imladris)</h3>
-                <p class="mb-0">A Última Casa Amiga a leste do Mar, refúgio de paz, cura e sabedoria governado pelo Mestre Elrond.</p>
+                <h3 class="fw-bold text-warning">{{ lugar.nome }}</h3>
+                {% if lugar.legenda_carrossel %}
+                <p class="mb-0">{{ lugar.legenda_carrossel }}</p>
+                {% endif %}
               </div>
           </div>
-
-          <div class="carousel-item" data-bs-interval="4000">
-              <img src="../assets/img/minas_tirith.jpg"
-                   class="d-block w-100" alt="Montanhas e fortaleza" style="height: 450px; object-fit: cover;">
-              <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-75 p-3 rounded-3">
-                <h3 class="fw-bold text-warning">Minas Tirith (Cidade Branca)</h3>
-                <p class="mb-0">A imponente capital de Gondor, esculpida na rocha do Monte Mindolluin em sete níveis fortificados.</p>
-              </div>
-          </div>
-
-          <div class="carousel-item" data-bs-interval="4000">
-              <img src="../assets/img/condado.jpg"
-                   class="d-block w-100" alt="O Condado colinas verdes" style="height: 450px; object-fit: cover;">
-              <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-75 p-3 rounded-3">
-                <h3 class="fw-bold text-warning">O Condado (The Shire)</h3>
-                <p class="mb-0">Terra fértil, pacífica e alegre habitada pelos Hobbits, onde a boa comida e festas nunca faltam.</p>
-              </div>
-          </div>
+          {% endfor %}
         </div>
 
         <button class="carousel-control-prev" type="button" data-bs-target="#carouselLugares" data-bs-slide="prev">
@@ -128,138 +61,67 @@
           <span class="visually-hidden">Próximo</span>
         </button>
     </div>
+    {% else %}
+    <p class="text-center text-muted">Nenhum lugar em destaque cadastrado no momento.</p>
+    {% endif %}
   </section>
 
   <section class="mb-5">
       <h2 class="fw-bold text-center mb-4">Os Grandes Reinos em Detalhes</h2>
 
+    {% if todos_lugares %}
     <div class="row g-4">
+      {% for lugar in todos_lugares %}
         <div class="col-12 col-md-6 col-lg-4">
           <div class="card card-lotr h-100 shadow-sm">
-              <div class="card-body">
+              {% if lugar.imagem %}
+              <img src="{{ url_for('static', filename=lugar.imagem) }}"
+                   class="card-img-top"
+                   alt="{{ lugar.nome }}"
+                   style="height: 200px; object-fit: cover;"
+                   loading="lazy">
+              {% endif %}
+              <div class="card-body d-flex flex-column">
                 <div class="d-flex align-items-center mb-3">
-                    <span class="badge bg-success p-2 rounded-circle me-3"><i class="bi bi-tree fs-5"></i></span>
+                    <span class="badge bg-success p-2 rounded-circle me-3"><i class="bi bi-geo-alt-fill fs-5"></i></span>
                     <div>
-                      <h3 class="card-title h5 mb-0">O Condado</h3>
-                      <small class="text-muted">Eriador Ocidental</small>
+                      <h3 class="card-title h5 mb-0">{{ lugar.nome }}</h3>
+                      {% if lugar.regiao %}
+                      <small class="text-muted">{{ lugar.regiao }}</small>
+                      {% endif %}
                     </div>
+                    {% if lugar.destaque_carrossel %}
+                    <span class="badge bg-warning text-dark ms-auto">Destaque</span>
+                    {% endif %}
                 </div>
-                <p class="card-text text-secondary">
-                    Um território bucólico repleto de tocas hobbits aconchegantes, moinhos e colinas verdes. Seus habitantes prezam a paz, banquetes diários e jardinagem cuidadosa.
+                {% if lugar.descricao %}
+                <p class="card-text text-secondary flex-grow-1">
+                    {{ lugar.descricao }}
                 </p>
-                <ul class="list-unstyled small text-muted mb-0">
-                    <li><strong>Principais Vilas:</strong> Hobbiton, Beirágua, Grilos</li>
-                    <li><strong>População:</strong> Hobbits da linhagem Pés-peludos, Cascalves e Alvos</li>
+                {% endif %}
+                <ul class="list-unstyled small text-muted mb-3">
+                    {% if lugar.vilas_ou_capital %}
+                    <li><strong>Vilas / Capital:</strong> {{ lugar.vilas_ou_capital }}</li>
+                    {% endif %}
+                    {% if lugar.governo_ou_lider %}
+                    <li><strong>Governo / Líder:</strong> {{ lugar.governo_ou_lider }}</li>
+                    {% endif %}
+                    {% if lugar.marco_historico %}
+                    <li><strong>Marco Histórico:</strong> {{ lugar.marco_historico }}</li>
+                    {% endif %}
                 </ul>
+                <a href="{{ url_ou_padrao('lugares.detalhes', '/lugares/' ~ lugar.slug, slug=lugar.slug) }}"
+                   class="btn btn-outline-success btn-sm mt-auto w-100">
+                  <i class="bi bi-compass me-1"></i>Ver Detalhes
+                </a>
               </div>
           </div>
         </div>
-
-        <div class="col-12 col-md-6 col-lg-4">
-          <div class="card card-lotr h-100 shadow-sm">
-              <div class="card-body">
-                <div class="d-flex align-items-center mb-3">
-                    <span class="badge bg-info text-dark p-2 rounded-circle me-3"><i class="bi bi-water fs-5"></i></span>
-                    <div>
-                      <h3 class="card-title h5 mb-0">Valfenda (Imladris)</h3>
-                      <small class="text-muted">Montanhas Sombrias</small>
-                    </div>
-                </div>
-                <p class="card-text text-secondary">
-                    Escondida em um vale íngreme cortado por cascatas de água cristalina, Valfenda é o santuário dos elfos onde canções antigas e tratados históricos continuam vivos.
-                </p>
-                <ul class="list-unstyled small text-muted mb-0">
-                    <li><strong>Líder:</strong> Elrond Meio-Elfo</li>
-                    <li><strong>Marco Histórico:</strong> Conselho de Elrond e a forja da Sociedade</li>
-                </ul>
-              </div>
-          </div>
-        </div>
-
-        <div class="col-12 col-md-6 col-lg-4">
-          <div class="card card-lotr h-100 shadow-sm">
-              <div class="card-body">
-                <div class="d-flex align-items-center mb-3">
-                    <span class="badge bg-primary p-2 rounded-circle me-3"><i class="bi bi-shield-shaded fs-5"></i></span>
-                    <div>
-                      <h3 class="card-title h5 mb-0">Gondor (Minas Tirith)</h3>
-                      <small class="text-muted">Sul da Terra-média</small>
-                    </div>
-                </div>
-                <p class="card-text text-secondary">
-                    O maior reino dos Homens na Terceira Era. Guardião vigilante das fronteiras contra as forças das sombras, simbolizado pela Árvore Branca no pátio do Rei.
-                </p>
-                <ul class="list-unstyled small text-muted mb-0">
-                    <li><strong>Capital:</strong> Minas Tirith (originalmente Osgiliath)</li>
-                    <li><strong>Governo:</strong> Regentes Senhores e Linhagem Real de Elessar</li>
-                </ul>
-              </div>
-          </div>
-        </div>
-
-        <div class="col-12 col-md-6 col-lg-4">
-          <div class="card card-lotr h-100 shadow-sm">
-              <div class="card-body">
-                <div class="d-flex align-items-center mb-3">
-                    <span class="badge bg-warning text-dark p-2 rounded-circle me-3"><i class="bi bi-sun fs-5"></i></span>
-                    <div>
-                      <h3 class="card-title h5 mb-0">Rohan (Os Cavaleiros)</h3>
-                      <small class="text-muted">Planícies de Calenardhon</small>
-                    </div>
-                </div>
-                <p class="card-text text-secondary">
-                    Uma terra de vastas pradarias douradas onde cavalgam os Rohirrim, mestres dos cavalos. Sua capital é Edoras, com o reluzente salão dourado de Meduseld.
-                </p>
-                <ul class="list-unstyled small text-muted mb-0">
-                    <li><strong>Rei Notável:</strong> Théoden, Filho de Thengel</li>
-                    <li><strong>Fortaleza Histórica:</strong> Fosso de Helm (Hornburg)</li>
-                </ul>
-              </div>
-          </div>
-        </div>
-
-        <div class="col-12 col-md-6 col-lg-4">
-          <div class="card card-lotr h-100 shadow-sm">
-              <div class="card-body">
-                <div class="d-flex align-items-center mb-3">
-                    <span class="badge bg-secondary p-2 rounded-circle me-3"><i class="bi bi-hammer fs-5"></i></span>
-                    <div>
-                      <h3 class="card-title h5 mb-0">Khazad-dûm (Moria)</h3>
-                      <small class="text-muted">Sob as Montanhas Sombrias</small>
-                    </div>
-                </div>
-                <p class="card-text text-secondary">
-                    A mais esplêndida cidade subterrânea já construída pelos anões. Famosa por suas minas do precioso minério Mithril e sua trágica queda para o flagelo do Balrog.
-                </p>
-                <ul class="list-unstyled small text-muted mb-0">
-                    <li><strong>Fundador:</strong> Durin, o Imortal</li>
-                    <li><strong>Ponto Crítico:</strong> A Ponte de Khazad-dûm</li>
-                </ul>
-              </div>
-          </div>
-        </div>
-
-        <div class="col-12 col-md-6 col-lg-4">
-          <div class="card card-lotr h-100 shadow-sm">
-              <div class="card-body">
-                <div class="d-flex align-items-center mb-3">
-                    <span class="badge bg-danger p-2 rounded-circle me-3"><i class="bi bi-fire fs-5"></i></span>
-                    <div>
-                      <h3 class="card-title h5 mb-0">Mordor</h3>
-                      <small class="text-muted">Cercada pelas Montanhas da Sombra</small>
-                    </div>
-                </div>
-                <p class="card-text text-secondary">
-                    Terra vulcânica desolada e sombria protegida por muralhas naturais de pedra, onde o Monte da Perdição (Orodruin) queima sem cessar ao lado da torre Barad-dûr.
-                </p>
-                <ul class="list-unstyled small text-muted mb-0">
-                    <li><strong>Senhor:</strong> Sauron</li>
-                    <li><strong>Ponto de Entrada:</strong> O Portão Negro (Morannon)</li>
-                </ul>
-              </div>
-          </div>
-        </div>
+      {% endfor %}
     </div>
+    {% else %}
+    <p class="text-center text-muted">Nenhum reino cadastrado no momento.</p>
+    {% endif %}
   </section>
 
   <section class="mt-5">
@@ -311,38 +173,6 @@
   </section>
 
 </main>
+{% endblock %}
 
-<button type="button" class="btn btn-lotr-gold" id="btn-back-to-top" title="Voltar ao topo">
-  <i class="bi bi-arrow-up"></i>
-</button>
-
-<footer class="bg-dark text-white pt-5 pb-4 mt-auto">
-  <div class="container">
-      <div class="row">
-        <div class="col-12">
-            <h5 class="text-warning fw-bold mb-3">
-              <i class="bi bi-compass me-2"></i>Jornada pela Terra-média
-            </h5>
-            <p class="text-light opacity-75 small">
-              Página dedicada aos reinos, mapas e geografia da Terra-média.
-            </p>
-        </div>
-      </div>
-
-    <hr class="border-secondary my-4">
-
-      <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center small text-light opacity-75">
-        <p class="mb-2 mb-sm-0">&copy; 2026 - Minha Jornada pela Terra-média. Todos os direitos reservados.</p>
-        <div>
-            <a href="contato.html" class="text-light text-decoration-none me-3">Fale Conosco</a>
-            <a href="https://lotr.fandom.com" target="_blank" rel="noopener noreferrer" class="text-warning text-decoration-none">Lore Fandom</a>
-        </div>
-      </div>
-  </div>
-</footer>
-
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-<script src="../js/main.js"></script>
-
-</body>
-</html>
+{% block footer_descricao %}Página dedicada aos reinos, mapas e geografia da Terra-média.{% endblock %}

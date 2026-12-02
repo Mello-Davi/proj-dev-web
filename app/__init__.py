@@ -60,6 +60,7 @@ def create_app(config_class=DevelopmentConfig):
     db.init_app(app)
     register_commands(app)
     register_template_helpers(app)
+    app.register_blueprint(home_bp)
     app.register_blueprint(contatos_bp)
     app.register_blueprint(lugares_bp)
 
