@@ -14,11 +14,9 @@ from sqlalchemy.engine import make_url
 
 from app.cli import register_commands
 from app.extensions import db
-from app.routes import home_bp
+from app.routes import contatos_bp, home_bp, lugares_bp
 from app.templating import register_template_helpers
 from config import DevelopmentConfig
-
-from app.routes import contatos_bp, home_bp
 
 LOG_FORMAT = "%(asctime)s [%(levelname)s] %(name)s: %(message)s"
 LOG_DATE_FORMAT = "%Y-%m-%d %H:%M:%S"
@@ -63,6 +61,7 @@ def create_app(config_class=DevelopmentConfig):
     register_commands(app)
     register_template_helpers(app)
     app.register_blueprint(contatos_bp)
+    app.register_blueprint(lugares_bp)
 
     # A senha (se houver) é ocultada para não vazar credenciais nos logs.
     database = make_url(app.config["SQLALCHEMY_DATABASE_URI"]).render_as_string(
