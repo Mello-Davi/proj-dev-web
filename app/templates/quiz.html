@@ -1,0 +1,124 @@
+{% extends 'base.html' %}
+
+{% block title %}Quiz & Curiosidades | Terra-média{% endblock %}
+
+{% block content %}
+<header class="hero-lotr text-white text-center py-5 shadow-sm">
+  <div class="container py-3">
+      <span class="badge hero-badge px-3 py-2 rounded-pill mb-2">
+        <i class="bi bi-controller me-1"></i> Teste Seus Conhecimentos
+      </span>
+      <h1 class="display-5 fw-bold mb-2">Quiz & Curiosidades de Arda</h1>
+        <p class="lead col-lg-7 mx-auto text-light opacity-90">
+          Prove que você é digno de caminhar ao lado dos sábios Elfos e valorosos Homens do Ocidente!
+        </p>
+  </div>
+</header>
+
+<main class="container my-5">
+
+  <div class="row g-5">
+      <div class="col-12 col-lg-8">
+        <div class="card border-0 shadow-sm rounded-4 p-4 bg-white">
+            <div class="d-flex align-items-center justify-content-between mb-4 border-bottom pb-3">
+              <div>
+                  <h2 class="h3 fw-bold mb-1"><i class="bi bi-patch-question text-warning me-2"></i>Desafio dos Povos Livres</h2>
+                  <p class="text-muted small mb-0">Informe seu apelido, responda às 5 questões e finalize o quiz para registrar sua pontuação.</p>
+              </div>
+              <span class="badge bg-warning text-dark px-3 py-2 fs-6">5 Questões</span>
+            </div>
+
+            {% if form.errors %}
+            <div class="alert alert-danger rounded-3 mb-4" role="alert">
+              <i class="bi bi-exclamation-triangle-fill me-2"></i>
+              <strong>Atenção:</strong> Preencha seu apelido e responda todas as perguntas antes de enviar.
+            </div>
+            {% endif %}
+
+          <form id="lotr-quiz-form" method="POST" action="{{ url_for('quiz.quiz') }}" novalidate>
+              {{ form.hidden_tag() }}
+
+              <div class="mb-4 pb-3 border-bottom">
+                {{ form.apelido.label(class="form-label fw-bold") }}
+                {{ form.apelido(
+                    class="form-control" + (" is-invalid" if form.apelido.errors else ""),
+                    placeholder="Ex.: Aragorn, Passolargo..."
+                ) }}
+                {% for erro in form.apelido.errors %}
+                <div class="invalid-feedback d-block">{{ erro }}</div>
+                {% endfor %}
+              </div>
+
+              {% for campo in (form.q1, form.q2, form.q3, form.q4, form.q5) %}
+              <div class="mb-4 {% if not loop.last %}pb-3 border-bottom{% endif %}">
+                <h5 class="fw-bold mb-3">{{ campo.label.text }}</h5>
+                {% for opcao in campo %}
+                <div class="form-check mb-2">
+                    {{ opcao(class="form-check-input" + (" is-invalid" if campo.errors else "")) }}
+                    {{ opcao.label(class="form-check-label") }}
+                </div>
+                {% endfor %}
+                {% for erro in campo.errors %}
+                <div class="invalid-feedback d-block">{{ erro }}</div>
+                {% endfor %}
+              </div>
+              {% endfor %}
+
+              <div class="d-grid gap-2">
+                <button type="submit" class="btn btn-lotr-green btn-lg">
+                    <i class="bi bi-check2-circle me-2"></i>{{ form.submit.label.text }}
+                </button>
+              </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="col-12 col-lg-4">
+        <div class="sticky-top" style="top: 85px;">
+            <div class="card border-0 shadow-sm rounded-4 p-4 bg-white mb-4">
+              <h3 class="h5 fw-bold mb-3 text-warning">
+                  <i class="bi bi-lightbulb-fill me-2"></i>Curiosidades de Tolkien
+              </h3>
+
+              <div class="d-flex align-items-start mb-3 pb-3 border-bottom">
+                  <i class="bi bi-translate fs-3 text-success me-3"></i>
+                  <div>
+                    <h4 class="h6 fw-bold mb-1">Idiomas Criados Primeiro</h4>
+                    <p class="small text-muted mb-0">Tolkien criou as línguas élficas (Quenya e Sindarin) antes mesmo de escrever as histórias. O mundo foi criado para abrigar suas línguas!</p>
+                  </div>
+              </div>
+
+              <div class="d-flex align-items-start mb-3 pb-3 border-bottom">
+                  <i class="bi bi-egg-fried fs-3 text-warning me-3"></i>
+                  <div>
+                    <h4 class="h6 fw-bold mb-1">As 7 Refeições dos Hobbits</h4>
+                    <p class="small text-muted mb-0">Um hobbit respeitável faz: café da manhã, segundo café, lanche das onze, almoço, chá da tarde, jantar e ceia tardia.</p>
+                  </div>
+              </div>
+
+              <div class="d-flex align-items-start">
+                  <i class="bi bi-feather fs-3 text-info me-3"></i>
+                  <div>
+                    <h4 class="h6 fw-bold mb-1">Origem do Nome "Hobbit"</h4>
+                    <p class="small text-muted mb-0">A palavra surgiu de forma espontânea enquanto Tolkien corrigia provas de exames: ele escreveu numa folha em branco: <em>"Num buraco no chão vivia um hobbit."</em></p>
+                  </div>
+              </div>
+            </div>
+
+            <div class="card border-0 shadow-sm rounded-4 p-4 text-bg-dark">
+              <h4 class="h6 fw-bold text-warning mb-2"><i class="bi bi-send-fill me-2"></i>Quer sugerir novas perguntas?</h4>
+              <p class="small text-light opacity-75 mb-3">
+                  Envie novas charadas ou perguntas sobre a Terra-média através de nossa página de contato!
+              </p>
+              <a href="{{ url_for('contato.contato') }}" class="btn btn-sm btn-lotr-gold w-100">
+                  Enviar Sugestão <i class="bi bi-arrow-right ms-1"></i>
+              </a>
+            </div>
+        </div>
+      </div>
+  </div>
+
+</main>
+{% endblock %}
+
+{% block footer_descricao %}Quiz de perguntas e respostas para testar conhecimentos sobre a mitologia de Tolkien.{% endblock %}

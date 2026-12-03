@@ -1,0 +1,178 @@
+{% extends 'base.html' %}
+
+{% block title %}Reinos & Lugares | Terra-média{% endblock %}
+
+{% block content %}
+<header class="hero-lotr text-white text-center py-5 shadow-sm">
+  <div class="container py-3">
+      <span class="badge hero-badge px-3 py-2 rounded-pill mb-2">
+        <i class="bi bi-geo-alt-fill me-1"></i> Geografia de Arda
+      </span>
+      <h1 class="display-5 fw-bold mb-2">Reinos e Regiões da Terra-média</h1>
+        <p class="lead col-lg-8 mx-auto text-light opacity-90">
+          Das colinas serenas do Condado às torres imponentes de pedra branca de Minas Tirith e os vales místicos de Valfenda.
+        </p>
+  </div>
+</header>
+
+<main class="container my-5">
+
+  <section class="mb-5">
+      <div class="text-center mb-4">
+        <h2 class="fw-bold">Paisagens Emblemáticas</h2>
+          <p class="text-muted">Deslize pelas regiões mais fascinantes da Terra-média</p>
+      </div>
+
+    {% if destaques %}
+    <div id="carouselLugares" class="carousel slide shadow rounded-4 overflow-hidden" data-bs-ride="carousel">
+        <div class="carousel-indicators">
+          {% for lugar in destaques %}
+          <button type="button"
+                  data-bs-target="#carouselLugares"
+                  data-bs-slide-to="{{ loop.index0 }}"
+                  {% if loop.first %}class="active" aria-current="true"{% endif %}
+                  aria-label="Slide {{ loop.index }}"></button>
+          {% endfor %}
+        </div>
+
+        <div class="carousel-inner">
+          {% for lugar in destaques %}
+          <div class="carousel-item{% if loop.first %} active{% endif %}" data-bs-interval="4000">
+              {% if lugar.imagem %}
+              <img src="{{ url_for('static', filename=lugar.imagem) }}"
+                   class="d-block w-100" alt="{{ lugar.nome }}" style="height: 450px; object-fit: cover;">
+              {% endif %}
+              <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-75 p-3 rounded-3">
+                <h3 class="fw-bold text-warning">{{ lugar.nome }}</h3>
+                {% if lugar.legenda_carrossel %}
+                <p class="mb-0">{{ lugar.legenda_carrossel }}</p>
+                {% endif %}
+              </div>
+          </div>
+          {% endfor %}
+        </div>
+
+        <button class="carousel-control-prev" type="button" data-bs-target="#carouselLugares" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Anterior</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#carouselLugares" data-bs-slide="next">
+          <span class="carousel-control-next-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Próximo</span>
+        </button>
+    </div>
+    {% else %}
+    <p class="text-center text-muted">Nenhum lugar em destaque cadastrado no momento.</p>
+    {% endif %}
+  </section>
+
+  <section class="mb-5">
+      <h2 class="fw-bold text-center mb-4">Os Grandes Reinos em Detalhes</h2>
+
+    {% if todos_lugares %}
+    <div class="row g-4">
+      {% for lugar in todos_lugares %}
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="card card-lotr h-100 shadow-sm">
+              {% if lugar.imagem %}
+              <img src="{{ url_for('static', filename=lugar.imagem) }}"
+                   class="card-img-top"
+                   alt="{{ lugar.nome }}"
+                   style="height: 200px; object-fit: cover;"
+                   loading="lazy">
+              {% endif %}
+              <div class="card-body d-flex flex-column">
+                <div class="d-flex align-items-center mb-3">
+                    <span class="badge bg-success p-2 rounded-circle me-3"><i class="bi bi-geo-alt-fill fs-5"></i></span>
+                    <div>
+                      <h3 class="card-title h5 mb-0">{{ lugar.nome }}</h3>
+                      {% if lugar.regiao %}
+                      <small class="text-muted">{{ lugar.regiao }}</small>
+                      {% endif %}
+                    </div>
+                    {% if lugar.destaque_carrossel %}
+                    <span class="badge bg-warning text-dark ms-auto">Destaque</span>
+                    {% endif %}
+                </div>
+                {% if lugar.descricao %}
+                <p class="card-text text-secondary flex-grow-1">
+                    {{ lugar.descricao }}
+                </p>
+                {% endif %}
+                <ul class="list-unstyled small text-muted mb-3">
+                    {% if lugar.vilas_ou_capital %}
+                    <li><strong>Vilas / Capital:</strong> {{ lugar.vilas_ou_capital }}</li>
+                    {% endif %}
+                    {% if lugar.governo_ou_lider %}
+                    <li><strong>Governo / Líder:</strong> {{ lugar.governo_ou_lider }}</li>
+                    {% endif %}
+                    {% if lugar.marco_historico %}
+                    <li><strong>Marco Histórico:</strong> {{ lugar.marco_historico }}</li>
+                    {% endif %}
+                </ul>
+                <a href="{{ url_for('lugares.detalhes', slug=lugar.slug) }}"
+                   class="btn btn-outline-success btn-sm mt-auto w-100">
+                  <i class="bi bi-compass me-1"></i>Ver Detalhes
+                </a>
+              </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="text-center text-muted">Nenhum reino cadastrado no momento.</p>
+    {% endif %}
+  </section>
+
+  <section class="mt-5">
+      <div class="text-center mb-4">
+        <h2 class="fw-bold"><i class="bi bi-clock-history me-2 text-warning"></i>História dos Reinos & Fatos Notáveis</h2>
+          <p class="text-muted">Clique nos tópicos abaixo para expandir os relatos da Terceira Era</p>
+      </div>
+
+    <div class="accordion shadow-sm" id="accordionGeografia">
+        <div class="accordion-item">
+          <h3 class="accordion-header" id="headingOne">
+              <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                <i class="bi bi-compass-fill me-2 text-success"></i> Como foi traçada a rota da Sociedade do Anel?
+              </button>
+          </h3>
+          <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#accordionGeografia">
+              <div class="accordion-body">
+                A Sociedade partiu de <strong>Valfenda</strong> no solstício de inverno rumo ao sul por Eregion. Após serem impedidos de cruzar a tempestuosa montanha de Caradhras pelo feitiço das neves, foram obrigados a descer pelas minas escuras de <strong>Khazad-dûm (Moria)</strong>, cruzando em seguida o reino secreto de <strong>Lothlórien</strong> e navegando pelo grande Rio Anduin até as quedas de Rauros.
+              </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <h3 class="accordion-header" id="headingTwo">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                <i class="bi bi-shield-fill me-2 text-primary"></i> A Aliança entre Rohan e Gondor
+              </button>
+          </h3>
+          <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#accordionGeografia">
+              <div class="accordion-body">
+                O juramento de amizade eterna entre Eorl, o Jovem, e Cirion, Regente de Gondor, garantiu que ambas as nações responderiam ao chamado de socorro uma da outra. Essa promessa culminou na célebre cavalgada dos 6.000 cavaleiros de Rohan para socorrer o Cerco de Gondor nos Campos do Pelennor.
+              </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <h3 class="accordion-header" id="headingThree">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                <i class="bi bi-gem me-2 text-secondary"></i> O que tornou Khazad-dûm tão cobiçada e perigosa?
+              </button>
+          </h3>
+          <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#accordionGeografia">
+              <div class="accordion-body">
+                As profundezas das montanhas abrigavam o único veio conhecido de <strong>Mithril</strong> (prata verdadeira), mais leve e dez vezes mais resistente que o ferro. A ambição dos anões em minerar veios cada vez mais fundos acabou acordando uma criatura ancestral do mundo antigo: o temível <em>Balrog de Morgoth</em>, que expulsou os anões de sua antiga morada.
+              </div>
+          </div>
+        </div>
+    </div>
+  </section>
+
+</main>
+{% endblock %}
+
+{% block footer_descricao %}Página dedicada aos reinos, mapas e geografia da Terra-média.{% endblock %}
