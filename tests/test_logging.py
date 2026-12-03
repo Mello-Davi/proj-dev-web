@@ -28,7 +28,9 @@ def test_formato_do_log_tem_data_hora_nivel_e_mensagem(app):
     assert handler.formatter.datefmt == LOG_DATE_FORMAT
 
 
-def test_nivel_de_log_por_ambiente():
+def test_nivel_de_log_por_ambiente(monkeypatch):
+    # Produção exige uma SECRET_KEY real; aqui basta um valor qualquer.
+    monkeypatch.setattr(ProductionConfig, "SECRET_KEY", "x" * 64)
     assert create_app(DevelopmentConfig).logger.level == logging.DEBUG
     assert create_app(ProductionConfig).logger.level == logging.INFO
 

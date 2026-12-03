@@ -11,11 +11,17 @@ from dotenv import load_dotenv
 # Carrega as variáveis definidas no arquivo .env (se existir) para os.environ.
 load_dotenv()
 
+# Valor usado apenas em desenvolvimento e testes quando SECRET_KEY não é definida.
+CHAVE_PADRAO_DESENVOLVIMENTO = "chave-insegura-apenas-para-desenvolvimento"
+
+# Valores conhecidos que nunca devem ser usados em produção.
+CHAVES_INSEGURAS = frozenset({CHAVE_PADRAO_DESENVOLVIMENTO, "troque-por-uma-chave-secreta"})
+
 
 class Config:
     """Configurações comuns a todos os ambientes."""
 
-    SECRET_KEY = os.environ.get("SECRET_KEY", "chave-insegura-apenas-para-desenvolvimento")
+    SECRET_KEY = os.environ.get("SECRET_KEY", CHAVE_PADRAO_DESENVOLVIMENTO)
     DEBUG = False
     TESTING = False
 
@@ -47,7 +53,13 @@ class TestingConfig(Config):
 
 
 class ProductionConfig(Config):
-    """Configurações para o ambiente de produção."""
+    """Configurações para o ambiente de produção.
+
+    Diferente dos demais ambientes, não há valor padrão para ``SECRET_KEY``:
+    ela precisa ser definida no ambiente ou no arquivo ``.env``. A validação é
+    feita por ``create_app``, que recusa iniciar sem uma chave segura.
+    """
 
     DEBUG = False
     LOG_LEVEL = "INFO"
+    SECRET_KEY = os.environ.get("SECRET_KEY")

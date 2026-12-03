@@ -17,7 +17,7 @@ from app.cli import register_commands
 from app.extensions import db
 from app.routes import contatos_bp, home_bp, lugares_bp, personagens_bp, quiz_bp
 from app.templating import register_template_helpers
-from config import DevelopmentConfig
+from config import CHAVES_INSEGURAS, DevelopmentConfig
 
 LOG_FORMAT = "%(asctime)s [%(levelname)s] %(name)s: %(message)s"
 LOG_DATE_FORMAT = "%Y-%m-%d %H:%M:%S"
@@ -39,6 +39,24 @@ def configure_logging(app):
     app.logger.setLevel(app.config["LOG_LEVEL"])
 
 
+def validate_config(app):
+    """Impede iniciar em produção com ``SECRET_KEY`` ausente ou de exemplo.
+
+    Em desenvolvimento e testes qualquer valor é aceito. Nos demais ambientes,
+    uma chave previsível permitiria forjar sessões e tokens CSRF.
+    """
+    if app.debug or app.testing:
+        return
+
+    chave = app.config.get("SECRET_KEY")
+    if not chave or chave in CHAVES_INSEGURAS:
+        raise RuntimeError(
+            "SECRET_KEY não definida ou insegura. Defina uma chave secreta real "
+            "no ambiente ou no arquivo .env. Para gerar uma: "
+            'python -c "import secrets; print(secrets.token_hex(32))"'
+        )
+
+
 def create_app(config_class=DevelopmentConfig):
     """Cria e configura uma instância da aplicação Flask.
 
@@ -52,6 +70,7 @@ def create_app(config_class=DevelopmentConfig):
 
     app = Flask(__name__)
     app.config.from_object(config_class)
+    validate_config(app)
 
     configure_logging(app)
 
