@@ -4,13 +4,10 @@ import logging
 import re
 
 import pytest
-from flask import Blueprint
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
-from app import create_app
 from app.extensions import db
 from app.routes import home
-from config import TestingConfig
 
 
 class _BaseTeste(DeclarativeBase):
@@ -88,22 +85,19 @@ def test_todos_os_arquivos_estaticos_referenciados_respondem_200(client, html):
 # ------------------------------------------------------------------ navegação
 
 
-def test_links_usam_caminho_padrao_enquanto_os_blueprints_nao_existem(html):
-    for caminho in ("/personagens", "/lugares", "/quiz", "/contato"):
+def test_links_de_navegacao_apontam_para_as_rotas_corretas(html):
+    for caminho in ("/personagens", "/lugares", "/quiz", "/ranking", "/contato"):
         assert f'href="{caminho}"' in html
 
 
-def test_links_passam_a_usar_url_for_quando_o_endpoint_e_registrado(monkeypatch):
-    bp = Blueprint("personagens", __name__)
-    bp.add_url_rule("/galeria-de-herois", "listar", lambda: "ok")
-    monkeypatch.setattr("app.personagens_bp", bp)
+def test_todos_os_links_internos_da_home_respondem_200(client, html):
+    caminhos = set(re.findall(r'href="(/[^"#]*)"', html)) - {"/"}
+    caminhos = {c for c in caminhos if not c.startswith("/static/")}
 
-    app = create_app(TestingConfig)
-
-    html = app.test_client().get("/").get_data(as_text=True)
-
-    assert 'href="/galeria-de-herois"' in html
-    assert 'href="/personagens"' not in html
+    assert {"/personagens", "/lugares", "/quiz", "/ranking", "/contato"} <= caminhos
+    for caminho in caminhos:
+        resposta = client.get(caminho)
+        assert resposta.status_code == 200, caminho
 
 
 # --------------------------------------------------------------- estatísticas

@@ -48,19 +48,19 @@
                     </a>
                 </li>
                 <li>
-                    <a class="dropdown-item{% if request.blueprint == 'lugares' %} active{% endif %}" href="{{ url_ou_padrao('lugares.listar', '/lugares') }}">
+                    <a class="dropdown-item{% if request.blueprint == 'lugares' %} active{% endif %}" href="{{ url_for('lugares.listar') }}">
                       <i class="bi bi-geo-alt-fill me-2 text-warning"></i>Reinos & Lugares
                     </a>
                 </li>
                 <li>
-                    <a class="dropdown-item{% if request.endpoint in ('quiz.quiz', 'quiz.resultado') %} active{% endif %}" href="{{ url_ou_padrao('quiz.quiz', '/quiz') }}">
+                    <a class="dropdown-item{% if request.endpoint in ('quiz.quiz', 'quiz.resultado') %} active{% endif %}" href="{{ url_for('quiz.quiz') }}">
                       <i class="bi bi-patch-question-fill me-2 text-warning"></i>Quiz & Curiosidades
                     </a>
                 </li>
               </ul>
           </li>
           <li class="nav-item">
-              <a class="nav-link{% if request.endpoint == 'quiz.ranking' %} active{% endif %}" href="{{ url_ou_padrao('quiz.ranking', '/ranking') }}">
+              <a class="nav-link{% if request.endpoint == 'quiz.ranking' %} active{% endif %}" href="{{ url_for('quiz.ranking') }}">
                 <i class="bi bi-trophy me-1"></i>Ranking
               </a>
           </li>
@@ -93,7 +93,7 @@
       <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center small text-light opacity-75">
         <p class="mb-2 mb-sm-0">&copy; 2026 - Minha Jornada pela Terra-média. Todos os direitos reservados.</p>
         <div>
-            <a href="{{ url_ou_padrao('contato.contato', '/contato') }}" class="text-light text-decoration-none me-3">Fale Conosco</a>
+            <a href="{{ url_for('contato.contato') }}" class="text-light text-decoration-none me-3">Fale Conosco</a>
             <a href="https://lotr.fandom.com" target="_blank" rel="noopener noreferrer" class="text-warning text-decoration-none">Lore Fandom</a>
         </div>
       </div>
