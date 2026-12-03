@@ -120,3 +120,21 @@ def resultado(id):
         resultado=registro,
         explicacoes=EXPLICACOES_QUIZ,
     )
+
+
+@quiz_bp.get("/ranking")
+def ranking():
+    """Lista as 50 melhores pontuações registradas no quiz."""
+    resultados = (
+        ResultadoQuiz.query.order_by(
+            ResultadoQuiz.pontuacao.desc(),
+            ResultadoQuiz.data_envio.asc(),
+        )
+        .limit(50)
+        .all()
+    )
+    current_app.logger.info(
+        "Exibindo página de ranking (%s registros carregados)",
+        len(resultados),
+    )
+    return render_template("ranking.html", resultados=resultados)
