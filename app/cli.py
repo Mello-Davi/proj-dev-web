@@ -26,3 +26,16 @@ def register_commands(app):
         click.echo(
             f"Seed de lugares concluído: {inseridos} inserido(s). Total no banco: {total}."
         )
+
+    @app.cli.command("seed-personagens")
+    def seed_personagens_cmd():
+        """Popula o banco de dados com os 8 personagens originais."""
+        from app.models import Personagem
+        from seeds import seed_personagens
+
+        db.create_all()
+        inseridos = seed_personagens()
+        total = Personagem.query.count()
+        click.echo(
+            f"Seed de personagens concluído: {inseridos} inserido(s). Total no banco: {total}."
+        )
