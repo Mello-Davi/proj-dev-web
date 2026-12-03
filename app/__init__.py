@@ -16,7 +16,6 @@ from app import models  # noqa: F401
 from app.cli import register_commands
 from app.extensions import db
 from app.routes import contatos_bp, home_bp, lugares_bp, personagens_bp, quiz_bp
-from app.templating import register_template_helpers
 from config import CHAVES_INSEGURAS, DevelopmentConfig
 
 LOG_FORMAT = "%(asctime)s [%(levelname)s] %(name)s: %(message)s"
@@ -79,7 +78,6 @@ def create_app(config_class=DevelopmentConfig):
 
     db.init_app(app)
     register_commands(app)
-    register_template_helpers(app)
     app.register_blueprint(home_bp)
     app.register_blueprint(contatos_bp)
     app.register_blueprint(lugares_bp)
