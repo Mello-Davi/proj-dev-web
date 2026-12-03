@@ -1,7 +1,6 @@
 document.addEventListener('DOMContentLoaded', () => {
     initBackToTop();
   initFavoritesFilter();
-    initCharacterFilter();
   initQuiz();
     initContactForm();
   initCurrentPageNav();
@@ -65,62 +64,6 @@ function initFavoritesFilter() {
         }
       });
     });
-}
-
-function initCharacterFilter() {
-    const filterBtns = document.querySelectorAll('.btn-filter-char');
-  const searchInput = document.getElementById('search-character');
-    const charCards = document.querySelectorAll('.char-card-item');
-
-  if (!charCards.length) return;
-
-  let activeFilter = 'todos';
-    let searchTerm = '';
-
-  function applyFilters() {
-      let visibleCount = 0;
-
-    charCards.forEach(card => {
-        const category = card.getAttribute('data-category') || '';
-      const name = (card.getAttribute('data-name') || '').toLowerCase();
-      const categoriesList = category.trim().split(/\s+/);
-      const matchCategory = (activeFilter === 'todos' || categoriesList.includes(activeFilter));
-      const text = card.textContent.toLowerCase();
-      const matchSearch = (name.includes(searchTerm) || text.includes(searchTerm));
-
-      if (matchCategory && matchSearch) {
-          card.style.display = '';
-        visibleCount++;
-      } else {
-          card.style.display = 'none';
-      }
-    });
-
-    const noResultMsg = document.getElementById('no-characters-found');
-      if (noResultMsg) {
-        noResultMsg.style.display = visibleCount === 0 ? 'block' : 'none';
-      }
-  }
-
-  filterBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        filterBtns.forEach(b => b.classList.remove('active', 'btn-dark'));
-          filterBtns.forEach(b => b.classList.add('btn-outline-dark'));
-        
-        btn.classList.add('active', 'btn-dark');
-          btn.classList.remove('btn-outline-dark');
-
-        activeFilter = btn.getAttribute('data-filter') || 'todos';
-          applyFilters();
-      });
-  });
-
-  if (searchInput) {
-      searchInput.addEventListener('input', (e) => {
-        searchTerm = e.target.value.toLowerCase().trim();
-          applyFilters();
-      });
-  }
 }
 
 function initQuiz() {
