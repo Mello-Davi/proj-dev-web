@@ -1,7 +1,6 @@
 document.addEventListener('DOMContentLoaded', () => {
     initBackToTop();
   initFavoritesFilter();
-  initQuiz();
   initCurrentPageNav();
 });
 
@@ -63,100 +62,5 @@ function initFavoritesFilter() {
         }
       });
     });
-}
-
-function initQuiz() {
-  const quizForm = document.getElementById('lotr-quiz-form');
-    if (!quizForm) return;
-
-  const correctAnswers = {
-      q1: 'frodo',
-      q2: 'valfenda',
-      q3: 'mithrandir',
-      q4: '9',
-      q5: 'gollum'
-  };
-
-  const explanations = {
-      q1: 'Frodo Bolseiro foi o Portador do Anel incumbido da missão de destruí-lo no Monte da Perdição.',
-      q2: 'Valfenda (Imladris), governada pelo Mestre Elrond, foi o local sagrado onde a Sociedade foi formada.',
-      q3: 'Mithrandir é o nome de Gandalf na língua dos elfos (Sindarin), significando "O Peregrino Cinzento".',
-      q4: 'A Sociedade era formada por exatamente 9 companheiros, para rivalizar com os 9 Nazgûl.',
-      q5: 'Sméagol era o nome original da criatura antes de ser corrompida pela obsessão com o Um Anel.'
-  };
-
-  quizForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-
-    let score = 0;
-      let total = Object.keys(correctAnswers).length;
-    let unanswered = false;
-
-    for (let q in correctAnswers) {
-        const selected = quizForm.querySelector(`input[name="${q}"]:checked`);
-      const feedbackContainer = document.getElementById(`feedback-${q}`);
-
-      if (!selected) {
-          unanswered = true;
-          continue;
-      }
-
-      const isCorrect = (selected.value === correctAnswers[q]);
-        if (isCorrect) {
-          score++;
-          if (feedbackContainer) {
-              feedbackContainer.className = 'alert alert-success mt-2 py-2 small';
-            feedbackContainer.innerHTML = `<strong>Correto!</strong> ${explanations[q]}`;
-              feedbackContainer.style.display = 'block';
-          }
-        } else {
-          if (feedbackContainer) {
-              feedbackContainer.className = 'alert alert-danger mt-2 py-2 small';
-            feedbackContainer.innerHTML = `<strong>Incorreto.</strong> ${explanations[q]}`;
-              feedbackContainer.style.display = 'block';
-          }
-        }
-    }
-
-    if (unanswered) {
-        alert('Por favor, responda todas as perguntas do teste antes de enviar!');
-      return;
-    }
-
-    const resultContainer = document.getElementById('quiz-result');
-      const scoreDisplay = document.getElementById('quiz-score');
-    const badgeDisplay = document.getElementById('quiz-badge');
-
-    if (resultContainer && scoreDisplay) {
-        scoreDisplay.textContent = `Você acertou ${score} de ${total} perguntas (${Math.round((score/total)*100)}%)!`;
-
-      let badgeHtml = '';
-        if (score === 5) {
-          badgeHtml = '<span class="badge bg-warning text-dark p-2 fs-6">🏆 Título Honorário: Mago Branco dos Povos Livres</span>';
-      } else if (score >= 3) {
-          badgeHtml = '<span class="badge bg-success p-2 fs-6">🏹 Título: Guardião Vigilante de Valfenda</span>';
-      } else {
-          badgeHtml = '<span class="badge bg-secondary p-2 fs-6">🍺 Título: Cidadão Honrado de Beirágua (Condado)</span>';
-      }
-
-      if (badgeDisplay) badgeDisplay.innerHTML = badgeHtml;
-        resultContainer.style.display = 'block';
-      resultContainer.scrollIntoView({ behavior: 'smooth' });
-    }
-  });
-
-  const resetBtn = document.getElementById('btn-reset-quiz');
-    if (resetBtn) {
-      resetBtn.addEventListener('click', () => {
-          quizForm.reset();
-        const resultContainer = document.getElementById('quiz-result');
-          if (resultContainer) resultContainer.style.display = 'none';
-
-        document.querySelectorAll('[id^="feedback-q"]').forEach(el => {
-            el.style.display = 'none';
-        });
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-      });
-    }
 }
 
