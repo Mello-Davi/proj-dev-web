@@ -6,10 +6,8 @@ import re
 import pytest
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
-from app import create_app
 from app.extensions import db
 from app.routes import home
-from config import TestingConfig
 
 
 class _BaseTeste(DeclarativeBase):
