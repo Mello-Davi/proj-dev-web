@@ -1,3 +1,6 @@
-from app.forms.contato_form import ContatoForm
+"""Formulários Flask-WTF da aplicação."""
 
-__all__ = ["ContatoForm"]
+from app.forms.contato_form import ContatoForm
+from app.forms.quiz_form import QuizForm
+
+__all__ = ["ContatoForm", "QuizForm"]
