@@ -121,6 +121,7 @@ proj-dev-web/
 │   └── lugares.py                    #   6 reinos (3 em destaque no carrossel)
 ├── tests/                            # Testes automatizados (pytest)
 │   ├── conftest.py                   #   Fixtures app, db e client (SQLite em memória)
+│   ├── test_cli.py                   #   Comandos db-create, seed-personagens e seed-lugares
 │   ├── test_config.py                #   Configurações por ambiente, SECRET_KEY e wsgi.py
 │   ├── test_estrutura.py             #   Templates e arquivos estáticos presentes e íntegros
 │   ├── test_home.py                  #   Página inicial, base.html, navegação e estatísticas
@@ -231,7 +232,7 @@ Abra [http://127.0.0.1:5000](http://127.0.0.1:5000). Os seeds podem ser repetido
 Com o ambiente virtual ativo:
 
 ```bash
-pytest                                  # suíte completa (86 testes)
+pytest                                  # suíte completa
 pytest tests/test_quiz.py               # um módulo específico
 pytest -v                               # saída detalhada
 pytest -o log_cli=true -o log_cli_level=DEBUG tests/test_smoke.py   # exibe os logs
@@ -259,6 +260,6 @@ O deploy no PythonAnywhere está descrito, passo a passo, em [docs/deploy_python
 | Quiz com correção no servidor, resultado persistido e ranking | `app/routes/quiz.py`, `app/models/resultado_quiz.py` |
 | Mensagens de contato persistidas, com *flash messages* | `app/routes/contatos.py`, `app/models/mensagem.py` |
 | *Logging* com informações para depuração | `configure_logging` em `app/__init__.py`; não registra e-mail nem texto de mensagens |
-| Testes automatizados | `tests/` (86 testes, `pytest`) |
+| Testes automatizados | `tests/` (`pytest`) |
 | Hospedagem no PythonAnywhere | `wsgi.py`, [guia de deploy](docs/deploy_pythonanywhere.md) |
 | README com grupo, integrantes, divisão de tarefas, organização de diretórios e guia do usuário | Este documento |
