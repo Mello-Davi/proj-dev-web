@@ -10,7 +10,7 @@ STATIC = RAIZ_APP / "static"
 
 PAGINAS = ["index", "personagens", "lugares", "quiz", "contato"]
 # Páginas que ainda são HTML completo (não estendem `base.html`).
-PAGINAS_HTML_COMPLETO = ["base", "personagens", "quiz", "contato"]
+PAGINAS_HTML_COMPLETO = ["base", "quiz", "contato"]
 IMAGENS = [
     "aragorn", "condado", "frodo", "galadriel", "gandalf", "legolas",
     "minas_tirith", "samwise", "saruman", "sauron", "valfenda",
@@ -30,7 +30,7 @@ def test_template_e_html_completo(pagina):
     assert "</html>" in conteudo
 
 
-@pytest.mark.parametrize("pagina", ["index", "lugares"])
+@pytest.mark.parametrize("pagina", ["index", "lugares", "personagens"])
 def test_paginas_migradas_estendem_o_template_base(pagina):
     conteudo = (TEMPLATES / f"{pagina}.html").read_text(encoding="utf-8")
 
