@@ -93,11 +93,12 @@ def test_links_usam_caminho_padrao_enquanto_os_blueprints_nao_existem(html):
         assert f'href="{caminho}"' in html
 
 
-def test_links_passam_a_usar_url_for_quando_o_endpoint_e_registrado():
-    app = create_app(TestingConfig)
+def test_links_passam_a_usar_url_for_quando_o_endpoint_e_registrado(monkeypatch):
     bp = Blueprint("personagens", __name__)
     bp.add_url_rule("/galeria-de-herois", "listar", lambda: "ok")
-    app.register_blueprint(bp)
+    monkeypatch.setattr("app.personagens_bp", bp)
+
+    app = create_app(TestingConfig)
 
     html = app.test_client().get("/").get_data(as_text=True)
 

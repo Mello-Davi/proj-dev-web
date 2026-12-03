@@ -43,7 +43,7 @@
               </a>
               <ul class="dropdown-menu dropdown-menu-dark" aria-labelledby="menuExplorar">
                 <li>
-                    <a class="dropdown-item{% if request.blueprint == 'personagens' %} active{% endif %}" href="{{ url_ou_padrao('personagens.listar', '/personagens') }}">
+                    <a class="dropdown-item{% if request.blueprint == 'personagens' %} active{% endif %}" href="{{ url_for('personagens.listar') }}">
                       <i class="bi bi-people-fill me-2 text-warning"></i>Personagens Lendários
                     </a>
                 </li>
