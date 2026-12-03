@@ -1,10 +1,10 @@
 # 🗡️ Jornada pela Terra-média — Desenvolvimento Web (UFF)
 
-Aplicação web desenvolvida em Flask para a disciplina de **Desenvolvimento Web**, inspirada no universo de *O Senhor dos Anéis* (J.R.R. Tolkien).
+Aplicação web desenvolvida em Flask para a disciplina de **Desenvolvimento Web**, inspirada no universo de *O Senhor dos Anéis* (J.R.R. Tolkien). O Trabalho 1 era um site estático (HTML, CSS, JavaScript e Bootstrap); o Trabalho 2 o transformou em uma aplicação com backend, banco de dados, formulários validados, ranking e testes automatizados.
 
 - **Grupo:** Jornada pela Terra-média
 - **Disciplina:** Desenvolvimento Web (UFF)
-- **Produção (PythonAnywhere):** [https://<usuario>.pythonanywhere.com](https://<usuario>.pythonanywhere.com)
+- **Produção (PythonAnywhere):** `https://<usuario>.pythonanywhere.com` *(substituir pela URL real após o deploy)*
 - **Guia de Deploy:** [docs/deploy_pythonanywhere.md](docs/deploy_pythonanywhere.md)
 
 ---
@@ -61,21 +61,204 @@ Aplicação web desenvolvida em Flask para a disciplina de **Desenvolvimento Web
 
 ---
 
+## 🧰 Tecnologias
+
+| Camada | Tecnologia |
+| :--- | :--- |
+| Backend | Python 3.10+ (desenvolvido com 3.13), Flask 3 com *Application Factory* e *Blueprints* |
+| Banco de dados | SQLite via Flask-SQLAlchemy / SQLAlchemy |
+| Formulários | Flask-WTF / WTForms (validação no servidor e proteção CSRF), `email-validator` |
+| Templates | Jinja2 (herança com `base.html`) |
+| Frontend | HTML5, CSS3, JavaScript e Bootstrap 5.3 (com Bootstrap Icons) |
+| Configuração | python-dotenv (arquivo `.env`) |
+| Testes | pytest |
+| Hospedagem | PythonAnywhere |
+
+---
+
 ## 📁 Organização de Diretórios e Arquivos
 
 ```text
 proj-dev-web/
-├── app/
-│   ├── __init__.py               # Application factory create_app(config_class), extensões e registro de blueprints/rotas
-│   ├── models.py                 # Modelos ORM (SQLAlchemy): Personagem, Lugar, ResultadoQuiz, Mensagem e demais entidades
-│   ├── static/                   # Arquivos estáticos (CSS, JavaScript e imagens)
-│   └── templates/                # Templates HTML (Jinja2) das páginas, modais e formulários
+├── app/                              # Pacote da aplicação Flask
+│   ├── __init__.py                   # Application Factory create_app(config_class): logging, validação da SECRET_KEY,
+│   │                                 #   extensões, comandos CLI e registro dos blueprints
+│   ├── extensions.py                 # Instância compartilhada do SQLAlchemy (db)
+│   ├── cli.py                        # Comandos: db-create, seed-personagens e seed-lugares
+│   ├── models/                       # Modelos ORM (SQLAlchemy)
+│   │   ├── __init__.py               #   Exporta os models
+│   │   ├── personagem.py             #   Personagem (tabela personagens)
+│   │   ├── lugar.py                  #   Lugar (tabela lugares; slug único e flag de destaque no carrossel)
+│   │   ├── resultado_quiz.py         #   ResultadoQuiz (tabela resultados_quiz)
+│   │   └── mensagem.py               #   Mensagem (tabela mensagens)
+│   ├── forms/                        # Formulários Flask-WTF
+│   │   ├── __init__.py
+│   │   ├── quiz_form.py              #   QuizForm: apelido + 5 perguntas obrigatórias
+│   │   └── contato_form.py           #   ContatoForm: nome, e-mail, raça, função, mensagem e termos
+│   ├── routes/                       # Blueprints (rotas)
+│   │   ├── __init__.py
+│   │   ├── home.py                   #   GET /  (página inicial e estatísticas do banco)
+│   │   ├── personagens.py            #   GET /personagens  (busca e filtro por categoria)
+│   │   ├── lugares.py                #   GET /lugares  e  GET /lugares/<slug>  (404 se não existir)
+│   │   ├── quiz.py                   #   GET|POST /quiz, GET /quiz/resultado/<id>, GET /ranking
+│   │   └── contatos.py               #   GET|POST /contato
+│   ├── templates/                    # Templates Jinja2
+│   │   ├── base.html                 #   Layout base: navbar, rodapé e scripts
+│   │   ├── index.html                #   Página inicial
+│   │   ├── personagens.html          #   Galeria de personagens, busca, filtros e modais
+│   │   ├── lugares.html              #   Carrossel, cards dos reinos e acordeom histórico
+│   │   ├── lugar_detalhes.html       #   Detalhes de um reino
+│   │   ├── quiz.html                 #   Formulário do quiz
+│   │   ├── resultado_quiz.html       #   Desempenho e explicações de uma tentativa
+│   │   ├── ranking.html              #   Melhores pontuações
+│   │   └── contato.html              #   Formulário de contato
+│   └── static/                       # Arquivos estáticos
+│       ├── css/style.css             #   Folha de estilos com a paleta temática
+│       ├── js/main.js                #   JavaScript de interface (menu, botão de voltar ao topo)
+│       └── assets/img/               #   Imagens de personagens e paisagens
+├── seeds/                            # Dados iniciais
+│   ├── personagens.py                #   8 personagens do Trabalho 1
+│   └── lugares.py                    #   6 reinos (3 em destaque no carrossel)
+├── tests/                            # Testes automatizados (pytest)
+│   ├── conftest.py                   #   Fixtures app, db e client (SQLite em memória)
+│   ├── test_config.py                #   Configurações por ambiente, SECRET_KEY e wsgi.py
+│   ├── test_estrutura.py             #   Templates e arquivos estáticos presentes e íntegros
+│   ├── test_home.py                  #   Página inicial, base.html, navegação e estatísticas
+│   ├── test_logging.py               #   Formato e níveis de log
+│   ├── test_isolamento.py            #   Isolamento do banco em memória entre testes
+│   ├── test_personagens.py           #   Model, seed, listagem, busca e filtros
+│   ├── test_lugares.py               #   Model, seed, listagem, detalhes e 404
+│   ├── test_quiz.py                  #   Correção, persistência, resultado e ranking
+│   ├── test_contato.py               #   Validação e persistência do contato
+│   └── test_smoke.py                 #   Verificação básica das fixtures
 ├── docs/
-│   └── deploy_pythonanywhere.md  # Guia passo a passo para hospedagem e configuração em produção no PythonAnywhere
-├── tests/
-│   └── test_contato.py           # Testes automatizados de validação e persistência do módulo de contato
-├── config.py                     # Classes de configuração da aplicação (ex.: DevelopmentConfig, TestingConfig, ProductionConfig)
-├── requirements.txt              # Dependências Python do projeto
-├── run.py                        # Ponto de entrada para execução local em desenvolvimento
-├── wsgi.py                       # Ponto de entrada WSGI para produção (instancia app com ProductionConfig)
-└── README.md                     # Documentação central do projeto
+│   └── deploy_pythonanywhere.md      # Guia passo a passo de deploy no PythonAnywhere
+├── config.py                         # DevelopmentConfig, TestingConfig e ProductionConfig
+├── run.py                            # Ponto de entrada para desenvolvimento (python run.py)
+├── wsgi.py                           # Ponto de entrada WSGI para produção (ProductionConfig)
+├── requirements.txt                  # Dependências Python com versões fixadas
+├── pytest.ini                        # Configuração do pytest
+├── .env.example                      # Modelo das variáveis de ambiente (copiar para .env)
+├── .gitignore                        # Ignora venv, caches, .env, instance/ e bancos SQLite
+├── index.html, pages/, css/, js/, assets/   # Site estático do Trabalho 1, mantido como referência histórica
+└── README.md                         # Esta documentação
+```
+
+Durante a execução é criada a pasta `instance/` (ignorada pelo Git), onde fica o banco `terramedia.db`.
+
+---
+
+## 📖 Guia do Usuário
+
+A barra de navegação, presente em todas as páginas, dá acesso a **Início**, ao menu **Explorar Terra-média** (Personagens, Reinos & Lugares e Quiz & Curiosidades) e ao **Ranking**. O rodapé leva ao formulário de contato.
+
+### 🏠 Início (`/`)
+Apresenta o projeto, três cartões com estatísticas atualizadas a partir do banco (**personagens cadastrados**, **lugares cadastrados** e **tentativas de quiz**) e atalhos para as demais páginas.
+
+### 🧙 Personagens (`/personagens`)
+1. A galeria mostra os 8 personagens da Terra-média.
+2. Use os botões **Todos**, **Sociedade do Anel**, **Magos (Istari)**, **Elfos** e **Antagonistas** para filtrar por categoria.
+3. Digite no campo de busca (nome, apelido ou arma, por exemplo *Gandalf* ou *Andúril*) e clique em **Buscar**. Busca e filtro funcionam juntos.
+4. Clique em **Ver Detalhes & Citação** para abrir o modal com a ficha completa e a citação do personagem.
+
+### 🏰 Reinos e Lugares (`/lugares`)
+1. O carrossel apresenta as paisagens emblemáticas (3 destaques).
+2. Os cartões mostram os 6 grandes reinos; clique em **Ver Detalhes** para abrir a página do reino (por exemplo `/lugares/valfenda`), com botão para voltar à lista.
+3. Um endereço de reino que não existe exibe a página de erro 404.
+4. No fim da página, o acordeom reúne fatos históricos: clique em um tópico para expandi-lo.
+
+### ❓ Quiz (`/quiz`)
+1. Informe seu **nome ou apelido** (2 a 50 caracteres) e responda às **5 perguntas**; todas são obrigatórias.
+2. Clique em **Finalizar Quiz e Calcular Pontos**. A correção é feita no servidor, e o resultado é salvo.
+3. Você é levado à página de resultado, com pontuação, percentual, o título honorário e a explicação de cada resposta. Recarregar essa página não reenvia o quiz.
+
+| Acertos | Título honorário |
+| :--- | :--- |
+| 5 | Mago Branco dos Povos Livres |
+| 3 ou 4 | Guardião Vigilante de Valfenda |
+| 0 a 2 | Cidadão Honrado de Beirágua |
+
+### 🏆 Ranking (`/ranking`)
+Lista as 50 melhores pontuações, da maior para a menor (em caso de empate, vence quem enviou primeiro). Cada novo quiz enviado aparece automaticamente.
+
+### ✉️ Contato (`/contato`)
+1. Preencha **nome**, **e-mail**, **raça**, **função** e **mensagem** (mínimo de 10 caracteres) e marque **Aceito os termos do juramento**.
+2. Clique em **Enviar Mensagem**. Campos inválidos recebem a mensagem de erro logo abaixo; se estiver tudo certo, a mensagem é gravada e uma confirmação verde é exibida.
+
+---
+
+## 🚀 Como Executar Localmente
+
+Pré-requisitos: **Python 3.10 ou superior** e **Git**.
+
+```bash
+# 1. Clonar o repositório e entrar na pasta
+git clone https://github.com/Mello-Davi/proj-dev-web.git
+cd proj-dev-web
+
+# 2. Criar e ativar um ambiente virtual
+python3 -m venv .venv
+source .venv/bin/activate          # Windows (PowerShell): .venv\Scripts\Activate.ps1
+
+# 3. Instalar as dependências
+pip install -r requirements.txt
+
+# 4. Criar o arquivo de variáveis de ambiente
+cp .env.example .env               # opcional em desenvolvimento
+
+# 5. Criar o banco de dados e popular os dados iniciais
+flask --app run db-create
+flask --app run seed-personagens
+flask --app run seed-lugares
+
+# 6. Iniciar o servidor de desenvolvimento
+python run.py
+```
+
+Abra [http://127.0.0.1:5000](http://127.0.0.1:5000). Os seeds podem ser repetidos sem duplicar registros.
+
+**Variáveis de ambiente** (arquivo `.env`, modelo em `.env.example`):
+
+| Variável | Obrigatória | Descrição |
+| :--- | :--- | :--- |
+| `SECRET_KEY` | Apenas em produção | Chave que assina sessões e tokens CSRF. Em produção a aplicação **não inicia** sem uma chave real. Para gerar: `python -c "import secrets; print(secrets.token_hex(32))"` |
+| `DATABASE_URL` | Não | URI do banco. Padrão: `sqlite:///terramedia.db` (arquivo em `instance/`) |
+
+---
+
+## 🧪 Executando os Testes
+
+Com o ambiente virtual ativo:
+
+```bash
+pytest                                  # suíte completa (86 testes)
+pytest tests/test_quiz.py               # um módulo específico
+pytest -v                               # saída detalhada
+pytest -o log_cli=true -o log_cli_level=DEBUG tests/test_smoke.py   # exibe os logs
+```
+
+Os testes usam um banco SQLite **em memória** e uma nova aplicação por teste, portanto não alteram o seu `instance/terramedia.db`.
+
+---
+
+## ☁️ Deploy em Produção
+
+O deploy no PythonAnywhere está descrito, passo a passo, em [docs/deploy_pythonanywhere.md](docs/deploy_pythonanywhere.md). Em resumo: clonar o repositório, criar o ambiente virtual, instalar as dependências, criar o `.env` com uma `SECRET_KEY` real, executar `db-create` e os seeds, apontar o arquivo WSGI para `from wsgi import app as application` e mapear `/static/` para `app/static`.
+
+---
+
+## ✅ Requisitos do Trabalho 2 e Onde Foram Atendidos
+
+| Requisito | Onde |
+| :--- | :--- |
+| Flask com *Application Factory* | `app/__init__.py` (`create_app`), `config.py` |
+| Persistência com SQLAlchemy e SQLite | `app/models/`, `app/extensions.py`, comandos em `app/cli.py` |
+| Formulários com Flask-WTF, validação no servidor e CSRF | `app/forms/`, `app/routes/quiz.py`, `app/routes/contatos.py` |
+| Busca e filtros processados no backend | `app/routes/personagens.py` |
+| Página de detalhes com *slug* e erro 404 | `app/routes/lugares.py`, `app/templates/lugar_detalhes.html` |
+| Quiz com correção no servidor, resultado persistido e ranking | `app/routes/quiz.py`, `app/models/resultado_quiz.py` |
+| Mensagens de contato persistidas, com *flash messages* | `app/routes/contatos.py`, `app/models/mensagem.py` |
+| *Logging* com informações para depuração | `configure_logging` em `app/__init__.py`; não registra e-mail nem texto de mensagens |
+| Testes automatizados | `tests/` (86 testes, `pytest`) |
+| Hospedagem no PythonAnywhere | `wsgi.py`, [guia de deploy](docs/deploy_pythonanywhere.md) |
+| README com grupo, integrantes, divisão de tarefas, organização de diretórios e guia do usuário | Este documento |
