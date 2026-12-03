@@ -1,54 +1,81 @@
-# 🗡️ Jornada pela Terra-média | Trabalho 1 - Desenvolvimento Web
+# 🗡️ Jornada pela Terra-média — Desenvolvimento Web (UFF)
 
-Website temático desenvolvido como atividade prática para a disciplina de **Desenvolvimento Web**. O projeto é inspirado no universo de *O Senhor dos Anéis* (J.R.R. Tolkien).
+Aplicação web desenvolvida em Flask para a disciplina de **Desenvolvimento Web**, inspirada no universo de *O Senhor dos Anéis* (J.R.R. Tolkien).
 
----
-
-## 👥 Integrantes do Grupo (5 alunos)
-- Davi Rodrigues de Mello
-- Filype Abreu da Costa
-- Gabriel do Camara Castilho Alvares
-- João Marcello da Costa
-- Gustavo Marques Mendonca Lira
+- **Grupo:** Jornada pela Terra-média
+- **Disciplina:** Desenvolvimento Web (UFF)
+- **Produção (PythonAnywhere):** [https://<usuario>.pythonanywhere.com](https://<usuario>.pythonanywhere.com)
+- **Guia de Deploy:** [docs/deploy_pythonanywhere.md](docs/deploy_pythonanywhere.md)
 
 ---
 
-## 📋 Requisitos Atendidos (Trabalho 1)
+## 👥 Integrantes e Papéis
 
-| Requisito do Enunciado | Como foi Implementado |
-| :--- | :--- |
-| **Apenas HTML, CSS, JS e Bootstrap** | Utilizados exclusivamente **HTML5**, **CSS3**, **JavaScript (ES6+)** e **Bootstrap 5.3.3** (com Bootstrap Icons). |
-| **Ao menos 3 páginas além da `index.html`** | Criadas **4 páginas adicionais** completas:<br>1. [`personagens.html`](pages/personagens.html) (Galeria de Personagens)<br>2. [`lugares.html`](pages/lugares.html) (Reinos e Geografia)<br>3. [`quiz.html`](pages/quiz.html) (Quiz Interativo & Curiosidades)<br>4. [`contato.html`](pages/contato.html) (Formulário & Recrutamento) |
-| **Menu do tipo "drop-down"** | Menu suspenso **"Explorar Terra-média"** na barra de navegação superior (`navbar-nav .dropdown`), funcional em todas as páginas e adaptado tanto para desktop quanto para mobile. |
-| **Ser Responsivo** | Grid responsivo de 12 colunas do Bootstrap (`col-12 col-md-6 col-lg-4`), menu hambúrguer colapsável (`navbar-toggler`), carrossel adaptável e media queries personalizadas em `css/style.css`. |
+| Integrante | GitHub | Papel / Responsabilidade Principal |
+| :--- | :--- | :--- |
+| Davi Rodrigues de Mello | `@Mello-Davi` | Arquitetura inicial Flask, *Application Factory*, SQLAlchemy/SQLite, *logging*, migração de templates/estáticos, rota inicial e estatísticas (`M1`) |
+| Gabriel do Camara Castilho Alvares | `@gabriel-camara-dev` | Módulo de personagens (`Personagem`, *seed*, *Blueprint*/rotas, busca/filtros, *cards*/modais Jinja2 e testes automatizados) |
+| Gustavo Marques Mendonca Lira | `@GustaLira` | Módulo de lugares (`Lugar`, *seed*, *Blueprint*/rotas, carrossel/reinos Jinja2, detalhe com *slug* e `404` e testes automatizados) |
+| Filype Abreu da Costa | `@zfrekey` | Módulo de quiz e *ranking* (`ResultadoQuiz`, `QuizForm`, correção/persistência, resultado, *ranking* e testes automatizados) |
+| João Marcello da Costa | `@JoaoMarcelloCosta2000` | Módulo de contato (`Mensagem`, `ContatoForm`, processamento/persistência, refatoração Jinja2 e testes) e entrega `M4` (`wsgi.py`, guia de *deploy* e `README.md`) |
 
 ---
 
-## 📁 Estrutura de Arquivos
+## 🛠️ Divisão das Tarefas de Implementação
+
+- **Davi Rodrigues de Mello (`@Mello-Davi`)**
+  - `#1` — Configuração da estrutura de diretórios e *Application Factory* do Flask.
+  - `#2` — Configuração do SQLAlchemy, SQLite e variáveis de ambiente.
+  - `#3` — Configuração do sistema de *logging* centralizado e ambiente de testes.
+  - `#4` — Migração de arquivos HTML e *assets* para `templates` e `static`.
+  - `#5` — Implementação do *template base* Jinja2, rota inicial e estatísticas dinâmicas.
+- **Gabriel do Camara Castilho Alvares (`@gabriel-camara-dev`)**
+  - `#6` — Criação do *model* `Personagem` com SQLAlchemy.
+  - `#7` — Criação de *seed* para popular os personagens na base de dados.
+  - `#8` — Implementação do *Blueprint* e rota de listagem de personagens.
+  - `#9` — Implementação de busca textual e filtros de categoria no *backend*.
+  - `#10` — Renderização dinâmica de *cards* e modais de detalhes com Jinja2.
+  - `#11` — Implementação de testes automatizados para o módulo de personagens.
+- **Gustavo Marques Mendonca Lira (`@GustaLira`)**
+  - `#12` — Criação do *model* `Lugar` com SQLAlchemy.
+  - `#14` — Criação de *seed* para popular os reinos e lugares na base de dados.
+  - `#16` — Implementação do *Blueprint* e rota principal de listagem de lugares.
+  - `#18` — Renderização dinâmica do carrossel e *cards* de reinos com Jinja2.
+  - `#20` — Implementação de rota e página de detalhes do lugar com *slug* e `404`.
+  - `#22` — Implementação de testes automatizados para o módulo de lugares.
+- **Filype Abreu da Costa (`@zfrekey`)**
+  - `#24` — Criação do *model* `ResultadoQuiz` com SQLAlchemy.
+  - `#25` — Implementação do `QuizForm` com Flask-WTF e validações.
+  - `#26` — Implementação da correção do quiz no *backend* e persistência.
+  - `#27` — Implementação da página dinâmica de resultado do quiz.
+  - `#28` — Implementação de rota e página de *ranking* com melhores pontuações.
+  - `#29` — Implementação de testes automatizados para o módulo de quiz e *ranking*.
+- **João Marcello da Costa (`@JoaoMarcelloCosta2000`)**
+  - `#30` — Criação do *model* `Mensagem` com SQLAlchemy.
+  - `#31` — Implementação do `ContatoForm` com Flask-WTF e validações.
+  - `#32` — Implementação do processamento de contato, persistência e *flash messages*.
+  - `#33` — Refatoração da renderização do formulário dinâmico com Jinja2 e remoção de JS legado.
+  - `#34` — Implementação de testes automatizados para o módulo de contato.
+  - `#35` — Configuração de `wsgi.py` e documentação de *deploy* no PythonAnywhere.
+  - `#36` — Atualização do `README.md` completo com requisitos obrigatórios.
+
+---
+
+## 📁 Organização de Diretórios e Arquivos
 
 ```text
-pro-dev-web/
-├── index.html            # Página inicial (ponto de entrada)
-├── pages/
-│   ├── personagens.html  # Galeria de Personagens com modais, filtros e busca
-│   ├── lugares.html      # Reinos e Geografia: carrossel, cards e acordeom histórico
-│   ├── quiz.html         # Quiz interativo e curiosidades da obra
-│   └── contato.html      # Formulário de contato validado e apresentação da equipe
-├── css/
-│   └── style.css         # Folha de estilos personalizada com paleta temática
-├── js/
-│   └── main.js           # Lógica JavaScript (filtros, busca, quiz, validação e navegação)
-├── assets/
-│   └── img/              # Imagens dos heróis, vilões e paisagens da Terra-média
-└── README.md             # Documentação do projeto
-```
-
----
-
-## 🌐 Como Executar o Projeto
-
-Abra diretamente o arquivo [`index.html`](index.html) em qualquer navegador ou execute um servidor local:
-```bash
-python3 -m http.server 8000
-```
-E acesse no navegador: `http://localhost:8000`
+proj-dev-web/
+├── app/
+│   ├── __init__.py               # Application factory create_app(config_class), extensões e registro de blueprints/rotas
+│   ├── models.py                 # Modelos ORM (SQLAlchemy): Personagem, Lugar, ResultadoQuiz, Mensagem e demais entidades
+│   ├── static/                   # Arquivos estáticos (CSS, JavaScript e imagens)
+│   └── templates/                # Templates HTML (Jinja2) das páginas, modais e formulários
+├── docs/
+│   └── deploy_pythonanywhere.md  # Guia passo a passo para hospedagem e configuração em produção no PythonAnywhere
+├── tests/
+│   └── test_contato.py           # Testes automatizados de validação e persistência do módulo de contato
+├── config.py                     # Classes de configuração da aplicação (ex.: DevelopmentConfig, TestingConfig, ProductionConfig)
+├── requirements.txt              # Dependências Python do projeto
+├── run.py                        # Ponto de entrada para execução local em desenvolvimento
+├── wsgi.py                       # Ponto de entrada WSGI para produção (instancia app com ProductionConfig)
+└── README.md                     # Documentação central do projeto
