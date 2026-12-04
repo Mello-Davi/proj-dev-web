@@ -2,10 +2,22 @@
 
 Aplicação web desenvolvida em Flask para a disciplina de **Desenvolvimento Web**, inspirada no universo de *O Senhor dos Anéis* (J.R.R. Tolkien). O Trabalho 1 era um site estático (HTML, CSS, JavaScript e Bootstrap); o Trabalho 2 o transformou em uma aplicação com backend, banco de dados, formulários validados, ranking e testes automatizados.
 
+---
+
+## 📌 Preâmbulo
+
 - **Grupo:** Jornada pela Terra-média
 - **Disciplina:** Desenvolvimento Web (UFF)
-- **Produção (PythonAnywhere):** `https://<usuario>.pythonanywhere.com` *(substituir pela URL real após o deploy)*
+- **Aplicação em produção (PythonAnywhere):** [https://davimello.pythonanywhere.com](https://davimello.pythonanywhere.com)
+- **Repositório:** [github.com/Mello-Davi/proj-dev-web](https://github.com/Mello-Davi/proj-dev-web)
 - **Guia de Deploy:** [docs/deploy_pythonanywhere.md](docs/deploy_pythonanywhere.md)
+
+Este documento contém:
+
+1. [Integrantes e papéis](#-integrantes-e-papéis) e a [divisão das tarefas de implementação](#️-divisão-das-tarefas-de-implementação);
+2. A [organização de diretórios e arquivos](#-organização-de-diretórios-e-arquivos) da aplicação;
+3. O [guia do usuário](#-guia-do-usuário);
+4. Instruções para [executar localmente](#-como-executar-localmente), [rodar os testes](#-executando-os-testes) e fazer o [deploy](#️-deploy-em-produção).
 
 ---
 
@@ -151,6 +163,8 @@ Durante a execução é criada a pasta `instance/` (ignorada pelo Git), onde fic
 
 ## 📖 Guia do Usuário
 
+A aplicação está disponível em **[https://davimello.pythonanywhere.com](https://davimello.pythonanywhere.com)**; para rodá-la no seu computador, veja [Como Executar Localmente](#-como-executar-localmente). Não é preciso criar conta nem fazer login.
+
 A barra de navegação, presente em todas as páginas, dá acesso a **Início**, ao menu **Explorar Terra-média** (Personagens, Reinos & Lugares e Quiz & Curiosidades) e ao **Ranking**. O rodapé leva ao formulário de contato.
 
 ### 🏠 Início (`/`)
@@ -218,6 +232,8 @@ python run.py
 
 Abra [http://127.0.0.1:5000](http://127.0.0.1:5000). Os seeds podem ser repetidos sem duplicar registros.
 
+> **macOS:** a porta 5000 costuma estar ocupada pelo *AirPlay Receiver*. Nesse caso, inicie o servidor em outra porta com `flask --app run run --port 5001` e abra `http://127.0.0.1:5001`.
+
 **Variáveis de ambiente** (arquivo `.env`, modelo em `.env.example`):
 
 | Variável | Obrigatória | Descrição |
@@ -244,7 +260,7 @@ Os testes usam um banco SQLite **em memória** e uma nova aplicação por teste,
 
 ## ☁️ Deploy em Produção
 
-O deploy no PythonAnywhere está descrito, passo a passo, em [docs/deploy_pythonanywhere.md](docs/deploy_pythonanywhere.md). Em resumo: clonar o repositório, criar o ambiente virtual, instalar as dependências, criar o `.env` com uma `SECRET_KEY` real, executar `db-create` e os seeds, apontar o arquivo WSGI para `from wsgi import app as application` e mapear `/static/` para `app/static`.
+A aplicação está publicada em [https://davimello.pythonanywhere.com](https://davimello.pythonanywhere.com). O deploy no PythonAnywhere está descrito, passo a passo, em [docs/deploy_pythonanywhere.md](docs/deploy_pythonanywhere.md). Em resumo: clonar o repositório, criar o ambiente virtual, instalar as dependências, criar o `.env` com uma `SECRET_KEY` real, executar `db-create` e os seeds, apontar o arquivo WSGI para `from wsgi import app as application` e mapear `/static/` para `app/static`.
 
 ---
 
