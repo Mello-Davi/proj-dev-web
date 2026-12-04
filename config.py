@@ -5,11 +5,17 @@ que pode ser passada para ``create_app`` em ``app/__init__.py``.
 """
 
 import os
+from pathlib import Path
 
 from dotenv import load_dotenv
 
+# O .env fica na raiz do projeto. O caminho é absoluto porque, em produção, o
+# servidor WSGI não executa a partir dessa pasta e a busca padrão do dotenv
+# (pelo diretório de trabalho) não o encontraria.
+ARQUIVO_ENV = Path(__file__).resolve().parent / ".env"
+
 # Carrega as variáveis definidas no arquivo .env (se existir) para os.environ.
-load_dotenv()
+load_dotenv(ARQUIVO_ENV)
 
 # Valor usado apenas em desenvolvimento e testes quando SECRET_KEY não é definida.
 CHAVE_PADRAO_DESENVOLVIMENTO = "chave-insegura-apenas-para-desenvolvimento"

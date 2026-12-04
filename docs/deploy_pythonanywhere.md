@@ -3,6 +3,8 @@
 Este guia leva a aplicação Flask do repositório até o ar no **PythonAnywhere**, partindo de uma conta nova. Os comandos do console (passos 2 a 5) e o trecho do arquivo WSGI (passo 7) foram executados em um clone limpo do repositório antes de serem documentados; os passos da aba **Web** (6, 8 e 9) seguem a interface do PythonAnywhere.
 
 > **Convenção:** `<usuario>` é o seu nome de usuário no PythonAnywhere. Substitua-o em todos os caminhos e na URL final (`https://<usuario>.pythonanywhere.com`).
+>
+> **Atenção às maiúsculas:** o Linux diferencia maiúsculas de minúsculas, e a URL do site é sempre em minúsculas, mas a pasta pessoal mantém a grafia do cadastro (por exemplo, `/home/DaviMello` para o site `davimello.pythonanywhere.com`). Rode `echo ~` no console Bash e use exatamente o que ele imprimir nos caminhos.
 
 ## Visão geral
 
@@ -198,7 +200,8 @@ Em qualquer erro, comece pelo **Error log** (link na aba **Web**, seção **Log 
 | :--- | :--- | :--- |
 | Página "Something went wrong" | Erro ao iniciar a aplicação | Leia o **Error log** |
 | `RuntimeError: SECRET_KEY não definida ou insegura` | `.env` ausente, sem a chave ou ainda com o valor de exemplo | Refaça o passo 4 e clique em **Reload** |
-| `ModuleNotFoundError` | Virtualenv não configurado na aba **Web**, ou dependências não instaladas | Confira o campo **Virtualenv** (passo 6) e rode `pip install -r requirements.txt` com o ambiente ativo |
+| `ModuleNotFoundError: No module named 'wsgi'` | O `caminho` do arquivo WSGI não aponta para a pasta do projeto (usuário com maiúsculas trocadas, `<usuario>` literal ou nome de pasta diferente) | Rode `echo ~` e `ls ~/proj-dev-web/wsgi.py` e corrija o `caminho` (passo 7) |
+| `ModuleNotFoundError` (outro módulo) | Virtualenv não configurado na aba **Web**, ou dependências não instaladas | Confira o campo **Virtualenv** (passo 6) e rode `pip install -r requirements.txt` com o ambiente ativo |
 | `no such table` | Banco não criado | Execute o passo 5 |
 | Página sem estilo e sem imagens | Mapeamento de estáticos ausente | Refaça o passo 8 |
 | Estatísticas da home zeradas | Seeds não executados | Execute `seed-personagens` e `seed-lugares` (passo 5) |
