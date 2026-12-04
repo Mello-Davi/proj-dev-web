@@ -10,14 +10,13 @@ Aplicação web desenvolvida em Flask para a disciplina de **Desenvolvimento Web
 - **Disciplina:** Desenvolvimento Web (UFF)
 - **Aplicação em produção (PythonAnywhere):** [https://davimello.pythonanywhere.com](https://davimello.pythonanywhere.com)
 - **Repositório:** [github.com/Mello-Davi/proj-dev-web](https://github.com/Mello-Davi/proj-dev-web)
-- **Guia de Deploy:** [docs/deploy_pythonanywhere.md](docs/deploy_pythonanywhere.md)
 
 Este documento contém:
 
 1. [Integrantes e papéis](#-integrantes-e-papéis) e a [divisão das tarefas de implementação](#️-divisão-das-tarefas-de-implementação);
 2. A [organização de diretórios e arquivos](#-organização-de-diretórios-e-arquivos) da aplicação;
 3. O [guia do usuário](#-guia-do-usuário);
-4. Instruções para [executar localmente](#-como-executar-localmente), [rodar os testes](#-executando-os-testes) e fazer o [deploy](#️-deploy-em-produção).
+4. Instruções para [executar localmente](#-como-executar-localmente) e [rodar os testes](#-executando-os-testes).
 
 ---
 
@@ -258,12 +257,6 @@ Os testes usam um banco SQLite **em memória** e uma nova aplicação por teste,
 
 ---
 
-## ☁️ Deploy em Produção
-
-A aplicação está publicada em [https://davimello.pythonanywhere.com](https://davimello.pythonanywhere.com). O deploy no PythonAnywhere está descrito, passo a passo, em [docs/deploy_pythonanywhere.md](docs/deploy_pythonanywhere.md). Em resumo: clonar o repositório, criar o ambiente virtual, instalar as dependências, criar o `.env` com uma `SECRET_KEY` real, executar `db-create` e os seeds, apontar o arquivo WSGI para `from wsgi import app as application` e mapear `/static/` para `app/static`.
-
----
-
 ## ✅ Requisitos do Trabalho 2 e Onde Foram Atendidos
 
 | Requisito | Onde |
@@ -277,5 +270,5 @@ A aplicação está publicada em [https://davimello.pythonanywhere.com](https://
 | Mensagens de contato persistidas, com *flash messages* | `app/routes/contatos.py`, `app/models/mensagem.py` |
 | *Logging* com informações para depuração | `configure_logging` em `app/__init__.py`; não registra e-mail nem texto de mensagens |
 | Testes automatizados | `tests/` (`pytest`) |
-| Hospedagem no PythonAnywhere | `wsgi.py`, [guia de deploy](docs/deploy_pythonanywhere.md) |
+| Hospedagem no PythonAnywhere | `wsgi.py`; aplicação em [davimello.pythonanywhere.com](https://davimello.pythonanywhere.com) |
 | README com grupo, integrantes, divisão de tarefas, organização de diretórios e guia do usuário | Este documento |
