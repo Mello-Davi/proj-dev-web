@@ -16,7 +16,7 @@ from app import models  # noqa: F401
 from app.cli import register_commands
 from app.extensions import db
 from app.routes import contatos_bp, home_bp, lugares_bp, personagens_bp, quiz_bp
-from config import CHAVES_INSEGURAS, DevelopmentConfig
+from config import ARQUIVO_ENV, CHAVES_INSEGURAS, DevelopmentConfig
 
 LOG_FORMAT = "%(asctime)s [%(levelname)s] %(name)s: %(message)s"
 LOG_DATE_FORMAT = "%Y-%m-%d %H:%M:%S"
@@ -65,7 +65,7 @@ def create_app(config_class=DevelopmentConfig):
     # Carrega as variáveis do arquivo .env (se existir) antes de qualquer
     # leitura de configuração. Variáveis já definidas no ambiente têm
     # prioridade sobre as do arquivo.
-    load_dotenv()
+    load_dotenv(ARQUIVO_ENV)
 
     app = Flask(__name__)
     app.config.from_object(config_class)
